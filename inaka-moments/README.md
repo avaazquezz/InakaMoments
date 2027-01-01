@@ -37,7 +37,7 @@ npm run preview           # previsualizar el build
 npm run docker:dev        # = docker compose up (dev con hot reload)
 npm run docker:dev:down   # parar dev
 npm run docker:build      # construir imagen de producción (~167MB, non-root)
-npm run docker:prod       # producción: docker compose -f docker-compose.prod.yml up -d --build
+npm run docker:prod       # producción: docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
 npm run docker:prod:down  # parar producción
 ```
 

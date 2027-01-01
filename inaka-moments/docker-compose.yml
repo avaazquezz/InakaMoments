@@ -8,7 +8,7 @@
 # El código se monta desde el host; node_modules/.nuxt/.output viven en
 # volúmenes del contenedor (no ensucian tu working copy con ficheros de root).
 # Las dependencias solo se reinstalan si cambió package-lock.json.
-# Producción: docker compose -f docker-compose.prod.yml up -d --build
+# Producción: docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
 # ─────────────────────────────────────────────────────────────────────────────
 services:
   app:
