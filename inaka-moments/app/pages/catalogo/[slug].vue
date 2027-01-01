@@ -1,10 +1,10 @@
 <template>
   <main v-if="producto">
     <!-- Migas + detalle -->
-    <section class="py-16 bg-inaka-cream sm:py-20">
+    <section class="bg-inaka-cream py-8 sm:py-14">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <nav
-          class="mb-8 text-sm text-inaka-terra/50"
+          class="mb-8 text-sm text-inaka-ink/80"
           aria-label="Migas de pan"
         >
           <NuxtLink
@@ -12,34 +12,43 @@
             class="rounded outline-none transition-colors hover:text-inaka-terra focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >Catálogo</NuxtLink>
           <span class="mx-2">/</span>
-          <span class="text-inaka-terra/80">{{ producto.name }}</span>
+          <span class="text-inaka-ink/90">{{ producto.name }}</span>
         </nav>
 
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
           <!-- Imagen -->
-          <div class="relative overflow-hidden rounded-3xl bg-inaka-nude/40 shadow-md aspect-[4/3]">
-            <NuxtImg
-              v-if="imagen"
-              :src="imagen"
-              :alt="producto.name"
-              sizes="sm:100vw lg:600px"
-              class="h-full w-full object-cover"
-            />
-            <ProductImagePlaceholder
-              v-else
-              :category="producto.category"
-            />
-            <span
-              v-if="producto.is_rental"
-              class="absolute top-4 right-4 rounded-full bg-inaka-terra/90 px-4 py-1.5 text-xs font-semibold text-inaka-cream"
+          <div>
+            <div class="relative aspect-square overflow-hidden rounded-3xl bg-[#F3E9E3]">
+              <NuxtImg
+                v-if="imagen"
+                :src="imagen"
+                :alt="producto.name"
+                sizes="sm:100vw lg:600px"
+                class="h-full w-full object-cover"
+                :class="{ 'mix-blend-multiply': esRender }"
+              />
+              <ProductImagePlaceholder
+                v-else
+                :category="producto.category"
+              />
+              <span
+                v-if="producto.is_rental"
+                class="absolute top-4 right-4 rounded-full bg-inaka-terra/90 px-4 py-1.5 text-xs font-semibold text-inaka-cream"
+              >
+                Opción alquiler de estructura
+              </span>
+            </div>
+            <p
+              v-if="esRender"
+              class="mt-3 text-xs text-inaka-ink/80"
             >
-              Opción alquiler de estructura
-            </span>
+              Imagen orientativa. Adaptamos colores y temática a tu evento.
+            </p>
           </div>
 
           <!-- Info -->
           <div class="flex flex-col gap-5">
-            <p class="text-xs font-semibold uppercase tracking-widest text-inaka-gold">
+            <p class="text-xs font-semibold uppercase tracking-widest text-inaka-gold-deep">
               {{ CATEGORY_LABELS[producto.category] ?? producto.category }}
             </p>
             <h1 class="font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
@@ -48,7 +57,7 @@
             <p class="text-2xl font-bold text-inaka-terra">
               {{ productPriceLabel(producto) }}
             </p>
-            <p class="text-inaka-terra/70 leading-relaxed">
+            <p class="text-inaka-ink/80 leading-relaxed">
               {{ producto.description }}
             </p>
 
@@ -66,7 +75,7 @@
                   :key="t.label"
                   class="flex items-center justify-between text-sm"
                 >
-                  <span class="text-inaka-terra/70">{{ t.label }}</span>
+                  <span class="text-inaka-ink/80">{{ t.label }}</span>
                   <span class="font-bold text-inaka-terra">{{ formatEUR(t.price) }}</span>
                 </li>
               </ul>
@@ -85,7 +94,7 @@
                 <span
                   v-for="s in sizes"
                   :key="s"
-                  class="rounded-full bg-inaka-nude/60 px-3 py-1 text-xs font-medium text-inaka-terra/80"
+                  class="rounded-full bg-inaka-nude/60 px-3 py-1 text-xs font-medium text-inaka-ink/90"
                 >{{ s }}</span>
               </div>
               <div
@@ -96,7 +105,7 @@
                 <span
                   v-for="o in options"
                   :key="o"
-                  class="rounded-full bg-inaka-gold/15 px-3 py-1 text-xs font-medium text-inaka-terra/80"
+                  class="rounded-full bg-inaka-gold/15 px-3 py-1 text-xs font-medium text-inaka-ink/90"
                 >{{ o }}</span>
               </div>
             </div>
@@ -111,7 +120,7 @@
                 class="mt-0.5 h-4 w-4 shrink-0 text-inaka-gold"
                 aria-hidden="true"
               />
-              <p class="text-xs text-inaka-terra/70 leading-relaxed">
+              <p class="text-xs text-inaka-ink/80 leading-relaxed">
                 La estructura puede alquilarse abonando una <strong>fianza reembolsable</strong>,
                 que se devuelve al finalizar el evento tras comprobar el estado del material. Consúltanos.
               </p>
@@ -133,8 +142,8 @@
               </NuxtLink>
             </div>
 
-            <p class="text-xs text-inaka-terra/50">
-              Montaje incluido · Desmontaje opcional +15 € · Pedidos &gt;120 € incluyen un detallito 🎁
+            <p class="text-xs text-inaka-ink/80">
+              Montaje incluido. Desmontaje opcional por +{{ formatEUR(settings.desmontaje_precio) }}. A partir de {{ formatEUR(settings.umbral_detallito) }} te regalamos un detallito.
             </p>
           </div>
         </div>
@@ -150,18 +159,14 @@
         <h2 class="mb-8 font-display text-2xl font-bold text-inaka-terra">
           También te puede gustar
         </h2>
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <NuxtLink
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+          <li
             v-for="p in relacionados"
             :key="p.id"
-            :to="`/catalogo/${p.slug}`"
-            class="group rounded-2xl bg-inaka-cream p-6 ring-1 ring-inaka-nude transition-all hover:shadow-md"
           >
-            <h3 class="font-bold text-inaka-terra group-hover:text-inaka-gold transition-colors">{{ p.name }}</h3>
-            <p class="mt-1 text-sm text-inaka-terra/60 line-clamp-2">{{ p.description }}</p>
-            <p class="mt-3 text-sm font-bold text-inaka-terra">{{ productPriceLabel(p) }}</p>
-          </NuxtLink>
-        </div>
+            <ProductCard :product="p" />
+          </li>
+        </ul>
       </div>
     </section>
   </main>
@@ -181,19 +186,20 @@ if (!producto.value) {
 
 const { data: todos } = useProducts()
 
-const imagen = computed(() => {
-  const imgs = jsonArray(producto.value!.images)
-  return imgs.length ? storagePublicUrl('catalog-media', imgs[0]!) : null
-})
+const imagen = computed(() => catalogImageUrl(producto.value!))
+const ogImage = computed(() => imagen.value ? absoluteUrl(imagen.value) : DEFAULT_OG_IMAGE)
+const esRender = computed(() => isCatalogRender(producto.value!))
+const { settings } = useBusinessRules()
 const tiers = computed(() => productTiers(producto.value!))
 const sizes = computed(() => productSizes(producto.value!))
 const options = computed(() => productOptions(producto.value!))
 
-const relacionados = computed(() =>
-  todos.value
-    .filter(p => p.category === producto.value!.category && p.slug !== slug)
-    .slice(0, 3),
-)
+// Primero los de la misma categoría; si no llegan a cuatro, se completa con el resto.
+const relacionados = computed(() => {
+  const otros = todos.value.filter(p => p.slug !== slug)
+  const misma = otros.filter(p => p.category === producto.value!.category)
+  return [...misma, ...otros.filter(p => !misma.includes(p))].slice(0, 4)
+})
 
 const pageUrl = computed(() => `https://inakamoments.com/catalogo/${slug}`)
 
@@ -203,15 +209,15 @@ useHead(() => ({
     { name: 'description', content: `${producto.value?.description ?? ''} ${productPriceLabel(producto.value!)}. Decoración de eventos en Abrera y Barcelona.` },
     { property: 'og:title', content: `${producto.value?.name} — Inaka Moments` },
     { property: 'og:description', content: `${producto.value?.description ?? ''} ${productPriceLabel(producto.value!)}. Decoración de eventos en Abrera y Barcelona.` },
-    { property: 'og:image', content: imagen.value ?? DEFAULT_OG_IMAGE },
-    { name: 'twitter:image', content: imagen.value ?? DEFAULT_OG_IMAGE },
+    { property: 'og:image', content: ogImage.value },
+    { name: 'twitter:image', content: ogImage.value },
   ],
 }))
 
 useJsonLd('product', () => {
   if (!producto.value) return null
   return [
-    buildProductSchema(producto.value, { url: pageUrl.value, imageUrl: imagen.value }),
+    buildProductSchema(producto.value, { url: pageUrl.value, imageUrl: imagen.value && absoluteUrl(imagen.value) }),
     buildBreadcrumbSchema([
       { name: 'Catálogo', url: 'https://inakamoments.com/catalogo' },
       { name: producto.value.name, url: pageUrl.value },

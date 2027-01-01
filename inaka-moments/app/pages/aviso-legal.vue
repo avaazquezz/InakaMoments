@@ -2,7 +2,7 @@
   <main class="py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
-        <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold mb-3">
+        <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold-deep mb-3">
           Legal
         </p>
         <h1 class="font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
@@ -10,7 +10,7 @@
         </h1>
       </div>
 
-      <div class="prose prose-inaka max-w-none space-y-8 text-inaka-terra/75">
+      <div class="prose prose-inaka max-w-none space-y-8 text-inaka-ink/80">
         <section class="space-y-4">
           <h2 class="font-display text-xl font-bold text-inaka-terra">
             1. Datos identificativos
@@ -18,7 +18,7 @@
           <p>
             En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), le informamos de que el sitio web <strong>inakamoments.com</strong> es operado bajo el nombre comercial <strong>Inaka Moments</strong>, con correo electrónico de contacto: <a
               href="mailto:nadine.tcae@gmail.com"
-              class="text-inaka-gold hover:underline"
+              class="text-inaka-gold-deep hover:underline"
             >nadine.tcae@gmail.com</a>.
           </p>
         </section>

@@ -21,15 +21,12 @@
         <!-- Col 1: Marca + tagline (editable: site_content.footer) -->
         <div class="flex flex-col gap-5">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-inaka-gold/70 mb-3">
-              Inaka Moments
-            </p>
             <p class="font-display text-2xl font-bold leading-snug text-inaka-cream">
               {{ footer.tagline_titulo }}<br>
               <span class="text-inaka-gold">{{ footer.tagline_span }}</span>
             </p>
           </div>
-          <p class="text-sm leading-relaxed text-inaka-cream/60 max-w-xs">
+          <p class="text-sm leading-relaxed text-inaka-cream/90 max-w-xs">
             {{ footer.tagline_sub }}
           </p>
           <!-- Instagram CTA destacado -->
@@ -37,7 +34,7 @@
             :href="contacto.instagram"
             target="_blank"
             rel="noopener noreferrer"
-            class="group mt-1 flex w-full max-w-xs items-center gap-4 rounded-2xl border border-inaka-gold/30 bg-gradient-to-r from-inaka-gold/20 to-inaka-mauve/10 px-5 py-4 shadow-sm outline-none transition-all hover:-translate-y-0.5 hover:border-inaka-gold/60 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-inaka-gold focus-visible:ring-offset-2 focus-visible:ring-offset-inaka-terra"
+            class="group mt-1 flex w-full max-w-xs items-center gap-4 rounded-2xl border border-inaka-gold/30 bg-gradient-to-r from-inaka-gold/20 to-inaka-mauve/10 px-5 py-4 shadow-sm outline-none transition-all hover:border-inaka-gold/60 focus-visible:ring-2 focus-visible:ring-inaka-gold focus-visible:ring-offset-2 focus-visible:ring-offset-inaka-terra"
             aria-label="Síguenos en Instagram"
           >
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-inaka-cream/10 ring-1 ring-inaka-gold/40 transition-transform group-hover:scale-105">
@@ -48,9 +45,8 @@
               />
             </span>
             <div class="min-w-0">
-              <p class="text-sm font-bold leading-tight text-inaka-cream">Síguenos</p>
-              <p class="text-sm font-bold leading-tight text-inaka-cream">en Instagram</p>
-              <p class="mt-1 text-xs font-medium text-inaka-gold/90">{{ igHandle }}</p>
+              <p class="text-sm font-bold leading-tight text-inaka-cream">Síguenos en Instagram</p>
+              <p class="mt-1 text-xs font-medium text-inaka-beige">{{ igHandle }}</p>
             </div>
             <Icon
               name="lucide:arrow-right"
@@ -62,7 +58,7 @@
 
         <!-- Col 2: Ocasiones (SEO interno) -->
         <div>
-          <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-inaka-gold/70">
+          <p class="mb-5 font-semibold text-inaka-cream">
             Ocasiones
           </p>
           <ul class="flex flex-col gap-2.5">
@@ -72,7 +68,7 @@
             >
               <NuxtLink
                 :to="`/ocasiones/${oc.slug}`"
-                class="rounded text-sm text-inaka-cream/65 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
+                class="rounded text-sm text-inaka-cream/90 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
               >
                 {{ EVENT_TYPE_LABELS[oc.event_type] ?? oc.title }}
               </NuxtLink>
@@ -82,7 +78,7 @@
 
         <!-- Col 3: Enlaces -->
         <div>
-          <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-inaka-gold/70">
+          <p class="mb-5 font-semibold text-inaka-cream">
             Enlaces
           </p>
           <ul class="flex flex-col gap-2.5">
@@ -92,7 +88,7 @@
             >
               <NuxtLink
                 :to="link.to"
-                class="rounded text-sm text-inaka-cream/65 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
+                class="rounded text-sm text-inaka-cream/90 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
               >
                 {{ link.label }}
               </NuxtLink>
@@ -102,27 +98,27 @@
 
         <!-- Col 4: Contacto (editable: site_content.contacto) -->
         <div>
-          <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-inaka-gold/70">
+          <p class="mb-5 font-semibold text-inaka-cream">
             Contacto
           </p>
           <ul class="flex flex-col gap-4">
             <li>
               <a
                 :href="`mailto:${contacto.email}`"
-                class="group inline-flex items-start gap-3 rounded text-sm text-inaka-cream/65 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
+                class="group inline-flex items-start gap-3 rounded text-sm text-inaka-cream/90 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
               >
                 <Icon
                   name="lucide:mail"
-                  class="mt-0.5 h-4 w-4 shrink-0 text-inaka-gold/60"
+                  class="mt-0.5 h-4 w-4 shrink-0 text-inaka-beige"
                   aria-hidden="true"
                 />
                 {{ contacto.email }}
               </a>
             </li>
-            <li class="inline-flex items-start gap-3 text-sm text-inaka-cream/65">
+            <li class="inline-flex items-start gap-3 text-sm text-inaka-cream/90">
               <Icon
                 name="lucide:map-pin"
-                class="mt-0.5 h-4 w-4 shrink-0 text-inaka-gold/60"
+                class="mt-0.5 h-4 w-4 shrink-0 text-inaka-beige"
                 aria-hidden="true"
               />
               {{ contacto.ubicacion }}
@@ -130,11 +126,11 @@
             <li v-if="contacto.telefono">
               <a
                 :href="`tel:${contacto.telefono}`"
-                class="group inline-flex items-start gap-3 rounded text-sm text-inaka-cream/65 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
+                class="group inline-flex items-start gap-3 rounded text-sm text-inaka-cream/90 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
               >
                 <Icon
                   name="lucide:phone"
-                  class="mt-0.5 h-4 w-4 shrink-0 text-inaka-gold/60"
+                  class="mt-0.5 h-4 w-4 shrink-0 text-inaka-beige"
                   aria-hidden="true"
                 />
                 {{ contacto.telefono }}
@@ -149,7 +145,7 @@
 
       <!-- Bottom bar -->
       <div class="flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
-        <p class="text-xs text-inaka-cream/75">
+        <p class="text-xs text-inaka-cream/85">
           © {{ new Date().getFullYear() }} Inaka Moments x <a
             href="https://www.vazquezdev.pro"
             target="_blank"
@@ -160,12 +156,12 @@
         <div class="flex items-center gap-5">
           <NuxtLink
             to="/politica-privacidad"
-            class="rounded text-xs text-inaka-cream/75 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
+            class="rounded text-xs text-inaka-cream/85 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >Política de privacidad</NuxtLink>
           <span class="h-3 w-px bg-inaka-cream/20" />
           <NuxtLink
             to="/aviso-legal"
-            class="rounded text-xs text-inaka-cream/75 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
+            class="rounded text-xs text-inaka-cream/85 outline-none transition-colors hover:text-inaka-cream focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >Aviso legal</NuxtLink>
         </div>
       </div>
@@ -195,6 +191,7 @@ const { data: ocasiones } = useOccasions()
 const enlaces = [
   { to: '/catalogo', label: 'Catálogo' },
   { to: '/packs', label: 'Packs' },
+  { to: '/configurador', label: 'Configurar presupuesto' },
   { to: '/galeria', label: 'Galería' },
   { to: '/como-funciona', label: 'Cómo funciona' },
   { to: '/faq', label: 'Preguntas frecuentes' },

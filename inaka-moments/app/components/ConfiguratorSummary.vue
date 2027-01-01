@@ -12,7 +12,7 @@
       <button
         v-if="count > 0"
         type="button"
-        class="text-xs font-medium text-inaka-terra/80 transition-colors hover:text-red-500"
+        class="rounded px-2 py-1 text-xs font-medium text-inaka-ink/90 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inaka-gold hover:text-red-700"
         @click="clear"
       >
         Vaciar
@@ -29,10 +29,10 @@
         class="h-8 w-8 text-inaka-terra/30"
         aria-hidden="true"
       />
-      <p class="text-sm text-inaka-terra/55">
+      <p class="text-sm text-inaka-ink/80">
         Aún no has añadido productos.
       </p>
-      <p class="text-xs text-inaka-terra/80">
+      <p class="text-xs text-inaka-ink/90">
         Ve al paso «Productos» y crea tu combinación.
       </p>
     </div>
@@ -49,11 +49,11 @@
       >
         <div class="min-w-0 flex-1">
           <p class="truncate text-sm font-semibold text-inaka-terra">
-            {{ view(line)?.name }}
+            {{ view(line)?.name ?? 'Cargando…' }}
           </p>
           <p
             v-if="variantText(line)"
-            class="mt-0.5 truncate text-xs text-inaka-terra/55"
+            class="mt-0.5 truncate text-xs text-inaka-ink/80"
           >
             {{ variantText(line) }}
           </p>
@@ -63,7 +63,7 @@
             <div class="flex items-center rounded-lg border border-inaka-beige">
               <button
                 type="button"
-                class="flex h-7 w-7 items-center justify-center text-inaka-terra/70 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold"
+                class="flex h-9 w-9 items-center justify-center text-inaka-ink/80 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold"
                 :aria-label="`Quitar una unidad de ${view(line)?.name}`"
                 @click="incAt(i, -1)"
               >
@@ -76,7 +76,7 @@
               <span class="w-8 text-center text-sm font-semibold text-inaka-terra tabular-nums">{{ line.qty }}</span>
               <button
                 type="button"
-                class="flex h-7 w-7 items-center justify-center text-inaka-terra/70 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold"
+                class="flex h-9 w-9 items-center justify-center text-inaka-ink/80 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold"
                 :aria-label="`Añadir una unidad de ${view(line)?.name}`"
                 @click="incAt(i, 1)"
               >
@@ -89,7 +89,7 @@
             </div>
             <button
               type="button"
-              class="rounded text-xs font-medium text-inaka-terra/80 outline-none transition-colors hover:text-red-500 focus-visible:ring-2 focus-visible:ring-inaka-gold"
+              class="rounded px-2 py-2 text-xs font-medium text-inaka-ink/90 outline-none transition-colors hover:text-red-700 focus-visible:ring-2 focus-visible:ring-inaka-gold"
               @click="removeAt(i)"
             >
               Quitar
@@ -99,7 +99,7 @@
 
         <div class="shrink-0 text-right">
           <p class="text-sm font-bold text-inaka-terra whitespace-nowrap">
-            <template v-if="view(line)?.consulta">
+            <template v-if="view(line)?.line_total == null">
               A consultar
             </template>
             <template v-else>
@@ -107,8 +107,8 @@
             </template>
           </p>
           <p
-            v-if="!view(line)?.consulta && line.qty > 1"
-            class="text-[11px] text-inaka-terra/45 whitespace-nowrap"
+            v-if="view(line)?.unit_price != null && line.qty > 1"
+            class="text-xs text-inaka-ink/80 whitespace-nowrap"
           >
             {{ formatEUR(view(line)!.unit_price!) }} / ud
           </p>
@@ -122,7 +122,7 @@
       class="mt-1 flex flex-col gap-2 border-t border-inaka-nude px-5 py-4"
     >
       <div class="flex items-center justify-between text-sm">
-        <span class="text-inaka-terra/60">Subtotal</span>
+        <span class="text-inaka-ink/80">Subtotal</span>
         <span class="font-semibold text-inaka-terra">{{ formatEUR(quote.itemsSubtotal) }}</span>
       </div>
 
@@ -131,8 +131,8 @@
         :key="adj.key"
         class="flex items-center justify-between text-sm"
       >
-        <span class="text-inaka-terra/60">{{ adj.label }}</span>
-        <span class="font-medium text-inaka-terra/80">
+        <span class="text-inaka-ink/80">{{ adj.label }}</span>
+        <span class="font-medium text-inaka-ink/90">
           <template v-if="adj.amount == null">{{ adj.note ?? 'a consultar' }}</template>
           <template v-else>+ {{ formatEUR(adj.amount) }}</template>
         </span>
@@ -150,7 +150,7 @@
 
       <p
         v-if="quote.hasConsulta"
-        class="text-[11px] leading-snug text-inaka-terra/45"
+        class="text-xs leading-snug text-inaka-ink/80"
       >
         * Incluye conceptos «a consultar» que cerraremos contigo. El total es orientativo.
       </p>
@@ -168,7 +168,7 @@
       </div>
       <div
         v-if="quote.hasRental"
-        class="flex items-start gap-2 rounded-lg bg-inaka-mauve/12 px-3 py-2 text-xs leading-snug text-inaka-terra/75"
+        class="flex items-start gap-2 rounded-lg bg-inaka-mauve/12 px-3 py-2 text-xs leading-snug text-inaka-ink/80"
       >
         <Icon
           name="lucide:refresh-cw"
@@ -177,7 +177,7 @@
         /> Incluye alquiler de estructura: se abona una fianza reembolsable (a consultar).
       </div>
 
-      <p class="mt-1 flex items-start gap-1.5 text-[11px] leading-snug text-inaka-terra/45">
+      <p class="mt-1 flex items-start gap-1.5 text-xs leading-snug text-inaka-ink/80">
         <Icon
           name="lucide:info"
           class="mt-px h-3 w-3 shrink-0"

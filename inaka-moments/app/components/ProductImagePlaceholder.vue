@@ -1,11 +1,11 @@
 <template>
-  <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-inaka-nude/60 to-inaka-beige/50 text-inaka-terra/50">
+  <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-inaka-nude/60 to-inaka-beige/50 text-inaka-ink/80">
     <Icon
       :name="icon"
       class="h-9 w-9"
       aria-hidden="true"
     />
-    <span class="text-[10px] font-semibold uppercase tracking-wide">Foto próximamente</span>
+    <span class="text-xs font-semibold uppercase tracking-wide">Foto próximamente</span>
   </div>
 </template>
 

@@ -1,15 +1,18 @@
 <template>
-  <!-- sin overflow-hidden para que el scroll lateral funcione -->
-  <section class="py-20 bg-inaka-cream">
+  <!-- Se autooculta sin fotos reales. Sin overflow-hidden para que el scroll lateral funcione -->
+  <section
+    v-if="gallery.length"
+    class="py-20 bg-inaka-cream"
+  >
     <!-- Header -->
     <div class="text-center px-4 mb-12">
-      <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold mb-3">
+      <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold-deep mb-3">
         Momentos Inaka
       </p>
       <h2 class="font-display text-3xl font-bold text-inaka-terra md:text-4xl mb-3">
         Magia hecha realidad
       </h2>
-      <p class="text-inaka-terra/70 text-base max-w-md mx-auto">
+      <p class="text-inaka-ink/80 text-base max-w-md mx-auto">
         Explora algunos de los momentos Inaka que hemos creado.
       </p>
     </div>
@@ -70,7 +73,7 @@
 
           <!-- Overlay label -->
           <div
-            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-inaka-terra/70 to-transparent px-5 py-5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500"
+            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 py-5"
           >
             <span class="text-inaka-cream text-sm font-semibold tracking-wide drop-shadow">
               {{ item.album.title }}
@@ -80,7 +83,6 @@
 
         <!-- Tarjeta final CTA -->
         <div class="shrink-0 w-64 sm:w-72 md:w-80 snap-center flex flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed border-inaka-beige aspect-[4/5] px-6 text-center">
-          <span class="text-4xl">✨</span>
           <p class="text-sm font-semibold text-inaka-terra leading-snug">
             ¿Te imaginas tu evento así de especial?
           </p>
@@ -95,7 +97,7 @@
     </div>
 
     <!-- Scroll hint -->
-    <div class="flex items-center justify-center gap-2 mt-5 text-xs text-inaka-terra/80 select-none">
+    <div class="flex items-center justify-center gap-2 mt-5 text-xs text-inaka-ink/90 select-none">
       <span>←</span>
       <span>Desliza para explorar</span>
       <span>→</span>

@@ -8,7 +8,7 @@ import {
   type PricingProduct,
   type SelectedLine,
 } from '~~/shared/configurator'
-import { addDaysISO } from '~~/shared/dates'
+import { addDaysISO, isValidISODate } from '~~/shared/dates'
 
 /**
  * POST /api/quotes — envío del CONFIGURADOR de presupuesto (Fase 3).
@@ -47,7 +47,7 @@ const lineSchema = z.object({
 
 const quoteSchema = z.object({
   event_type: z.enum(EVENT_TYPES, { message: 'Ocasión no válida' }),
-  event_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal('')),
+  event_date: z.string().refine(isValidISODate, 'La fecha del evento no es válida').optional().or(z.literal('')),
   far: z.boolean().default(false),
   location: z.string().trim().max(300).optional().or(z.literal('')),
   invitados: z.string().max(40).optional().or(z.literal('')),
@@ -61,7 +61,14 @@ const quoteSchema = z.object({
   website: z.string().optional().default(''), // honeypot
   turnstileToken: z.string().min(1, 'Verificación anti-spam requerida'),
   source: z.string().max(60).default('configurador'),
-  utm: z.record(z.string(), z.string().max(200)).default({}),
+  // Solo las cinco claves estándar: cualquier otra se descarta sin guardarse.
+  utm: z.object({
+    utm_source: z.string().max(200).optional(),
+    utm_medium: z.string().max(200).optional(),
+    utm_campaign: z.string().max(200).optional(),
+    utm_term: z.string().max(200).optional(),
+    utm_content: z.string().max(200).optional(),
+  }).default({}),
 })
 
 export default defineEventHandler(async (event) => {
@@ -258,6 +265,7 @@ export default defineEventHandler(async (event) => {
     total: computed.total,
     hasConsulta: computed.hasConsulta,
     hasRental: computed.hasRental,
+    umbralDetallito: rules.umbral_detallito,
     message: body.mensaje || undefined,
   }
 

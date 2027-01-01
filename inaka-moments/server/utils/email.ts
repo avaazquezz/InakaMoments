@@ -43,6 +43,8 @@ export interface QuoteEmailData {
   total: number
   hasConsulta: boolean
   hasRental: boolean
+  /** Importe a partir del cual hay detallito de regalo (Reglas de negocio). */
+  umbralDetallito: number
   message?: string
 }
 
@@ -179,7 +181,7 @@ export async function sendClientQuoteConfirmation(q: QuoteEmailData): Promise<bo
             <p style="line-height:1.6">Hemos recibido tu propuesta de decoración para tu <strong>${esc(q.eventTypeLabel.toLowerCase())}</strong>${q.eventDate ? ` del <strong>${esc(q.eventDate)}</strong>` : ''}. Este es el resumen que has configurado:</p>
             ${itemsTable(q)}
             <p style="line-height:1.6;margin-top:16px">Es un <strong>presupuesto orientativo y sujeto a confirmación</strong>. Revisaremos la disponibilidad de tu fecha y te contactaremos en menos de 24 h para cerrar los detalles${q.hasRental ? ', incluida la fianza reembolsable del alquiler de estructura' : ''}.</p>
-            <p style="line-height:1.6;color:#8B3A2A"><strong>Recuerda:</strong> el montaje está incluido; para bloquear tu fecha se abona una señal al agendar${q.total >= 120 ? '; y como tu pedido supera los 120 €, te llevas un detallito de Inaka Moments 🎁' : ''}.</p>
+            <p style="line-height:1.6;color:#8B3A2A"><strong>Recuerda:</strong> el montaje está incluido; para bloquear tu fecha se abona una señal al agendar${q.total >= q.umbralDetallito ? `; y como tu pedido llega a los ${esc(eur(q.umbralDetallito))}, te llevas un detallito de Inaka Moments 🎁` : ''}.</p>
             <p style="line-height:1.6;margin-top:20px">Con mimo,<br><strong>Inaka Moments</strong><br><span style="color:#8B3A2A99">Momentos bonitos, recuerdos para siempre.</span></p>
           </div>`,
       },

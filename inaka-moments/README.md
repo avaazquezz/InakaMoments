@@ -80,5 +80,11 @@ supabase gen types typescript --project-id kdjsbvvmcilbcycgxygo > app/types/data
 ## Convenciones
 
 - Paleta de marca en `tailwind.config.js` (`inaka-terra/gold/mauve/beige/nude/cream`) — **no cambiar**.
+  Para texto sobre fondo claro usa `inaka-ink`, `inaka-gold-deep` o `inaka-mauve-deep`: el dorado y el malva originales no
+  llegan al contraste mínimo (WCAG AA) y quedan para iconos, líneas y fondos.
+- Imágenes de catálogo: si un producto o pack no tiene foto en el panel, se usa `public/media/catalogo/<slug>.webp`
+  (sacadas del catálogo PDF 2026). Al subir una foto real desde el panel, esa manda.
+- Cabeceras de seguridad y CSP: `server/utils/csp.ts`. Si añades un servicio externo (script, iframe, API), añádelo ahí.
+- `site_content.settings` guarda datos privados (Bizum): la web pública lo lee por `/api/site-content`, que los quita.
 - Taxonomía de ocasiones: `event_type` enum (cumpleaños, baby_shower, bautizo, comunión, graduación, despedida, jubilación, corporativo, otro).
 - Secretos: solo en `.env` (gitignored) y `runtimeConfig` privado. Nunca `NUXT_PUBLIC_` para claves de servidor.

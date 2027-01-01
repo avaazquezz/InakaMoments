@@ -15,6 +15,8 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      args:
+        NUXT_PUBLIC_SENTRY_DSN: ${NUXT_PUBLIC_SENTRY_DSN:-}
     restart: unless-stopped
     init: true # reaping de señales/zombies correcto con node como proceso principal
     env_file:
@@ -44,8 +46,8 @@ services:
       - "traefik.http.middlewares.inaka-www-redirect.redirectregex.replacement=https://inakamoments.com/$${1}"
       - "traefik.http.middlewares.inaka-www-redirect.redirectregex.permanent=true"
 
-      # Cabeceras de seguridad (CSP fina se añade en Fase 8, cuando el set de
-      # dominios externos —Supabase, Stripe, Turnstile— esté cerrado)
+      # Cabeceras de seguridad. La CSP la pone la propia app
+      # (server/middleware/security-headers.ts).
       - "traefik.http.middlewares.inaka-headers.headers.stsSeconds=31536000"
       - "traefik.http.middlewares.inaka-headers.headers.stsIncludeSubdomains=true"
       - "traefik.http.middlewares.inaka-headers.headers.stsPreload=true"

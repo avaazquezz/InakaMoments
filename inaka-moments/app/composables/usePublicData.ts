@@ -1,6 +1,7 @@
 import type { NuxtApp } from 'nuxt/app'
 import type { Database } from '~/types/database'
 import type { Product, Pack, Occasion, Faq, Testimonial } from '~/utils/catalog'
+import type { SiteContentMap } from '~~/shared/siteContent'
 
 /**
  * Composables de datos públicos (SSR con useAsyncData + anon key).
@@ -35,6 +36,9 @@ export interface GalleryItem {
 }
 
 const GALLERY_SELECT = 'id, storage_path, alt, featured, sort_order, album:event_albums!album_id!inner(id, title, event_type, cover_image_id)'
+
+/** Columnas explícitas: la tabla guarda también el email del cliente y el token del enlace. */
+const TESTIMONIAL_COLUMNS = 'id, author, event_type, quote, rating, sort_order'
 
 export function useProducts() {
   const supabase = useSupabaseClient<Database>()
@@ -110,7 +114,7 @@ export function useTestimonials() {
   const supabase = useSupabaseClient<Database>()
   return useAsyncData('testimonials', async () => {
     const { data, error } = await supabase
-      .from('testimonials').select('*').eq('published', true).order('sort_order')
+      .from('testimonials').select(TESTIMONIAL_COLUMNS).eq('published', true).order('sort_order')
     if (error) throw error
     return data as Testimonial[]
   }, { default: () => [] as Testimonial[], getCachedData: alwaysFreshAfterHydration })
@@ -125,7 +129,7 @@ export function useGalleryImages() {
       .select(GALLERY_SELECT)
       .order('sort_order')
     if (error) throw error
-    return (data ?? []) as unknown as GalleryItem[]
+    return ((data ?? []) as unknown as GalleryItem[]).filter(i => !isPlaceholderPhoto(i.storage_path))
   }, { default: () => [] as GalleryItem[], getCachedData: alwaysFreshAfterHydration })
 }
 
@@ -140,7 +144,7 @@ export function useFeaturedImages() {
       .order('sort_order')
       .limit(10)
     if (error) throw error
-    return (data ?? []) as unknown as GalleryItem[]
+    return ((data ?? []) as unknown as GalleryItem[]).filter(i => !isPlaceholderPhoto(i.storage_path))
   }, { default: () => [] as GalleryItem[], getCachedData: alwaysFreshAfterHydration })
 }
 
@@ -152,20 +156,15 @@ export function useFeaturedImages() {
  * (5 consultas a la misma tabla); ahora es 1, sin tocar ninguna llamada.
  */
 function useAllSiteContent() {
-  const supabase = useSupabaseClient<Database>()
   return useAsyncData('site-content-all', async () => {
     try {
-      const { data, error } = await supabase.from('site_content').select('section, data')
-      if (error) throw error
-      const bySection: Record<string, Record<string, unknown>> = {}
-      for (const row of data ?? []) bySection[row.section] = (row.data as Record<string, unknown> | null) ?? {}
-      return bySection
+      return await $fetch<SiteContentMap>('/api/site-content')
     }
     catch (err) {
       console.error('[site_content:all]', err)
-      return {} as Record<string, Record<string, unknown>>
+      return {} as SiteContentMap
     }
-  }, { default: () => ({}) as Record<string, Record<string, unknown>>, getCachedData: alwaysFreshAfterHydration })
+  }, { default: () => ({}) as SiteContentMap, getCachedData: alwaysFreshAfterHydration })
 }
 
 /**

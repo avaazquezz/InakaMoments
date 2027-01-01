@@ -27,6 +27,7 @@ interface CacheEntry {
 }
 
 const CACHE_TTL_MS = 30 * 60 * 1000
+const CACHE_MAX_ENTRIES = 500
 const geocodeCache = new Map<string, CacheEntry>()
 
 /** Distancia en línea recta (km) entre dos puntos (fórmula de Haversine). */
@@ -68,10 +69,13 @@ export async function geocodeAddress(query: string): Promise<GeocodeResult | nul
     }
   }
   catch (err) {
+    // Un fallo de red no se cachea: el siguiente intento debe poder acertar.
     console.error('[geocode] error consultando Nominatim:', err)
-    result = null
+    return null
   }
 
+  // Map conserva el orden de inserción: la primera clave es la más antigua.
+  if (geocodeCache.size >= CACHE_MAX_ENTRIES) geocodeCache.delete(geocodeCache.keys().next().value!)
   geocodeCache.set(key, { result, at: Date.now() })
   return result
 }

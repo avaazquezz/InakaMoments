@@ -1,8 +1,8 @@
 <template>
-  <main class="py-20">
+  <main class="py-12 sm:py-16">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
-        <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold mb-3">
+        <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold-deep mb-3">
           Legal
         </p>
         <h1 class="font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
@@ -10,9 +10,9 @@
         </h1>
       </div>
 
-      <div class="prose prose-inaka max-w-none space-y-8 text-inaka-terra/75">
-        <p class="text-sm text-inaka-terra/60">
-          Última actualización: {{ new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }) }}
+      <div class="prose prose-inaka max-w-none space-y-8 text-inaka-ink/80">
+        <p class="text-sm text-inaka-ink/80">
+          Última actualización: 1 de enero de 2027
         </p>
 
         <section class="space-y-4">
@@ -22,7 +22,7 @@
           <p>
             El responsable del tratamiento de los datos personales facilitados a través de este sitio web es <strong>Inaka Moments</strong> — en adelante, "la empresa" —, con correo electrónico de contacto: <a
               href="mailto:nadine.tcae@gmail.com"
-              class="text-inaka-gold hover:underline"
+              class="text-inaka-gold-deep hover:underline"
             >nadine.tcae@gmail.com</a>.
           </p>
         </section>
@@ -82,6 +82,9 @@
             <li><strong>Supabase</strong> (base de datos y almacenamiento): las solicitudes de presupuesto se almacenan en servidores ubicados en la <strong>Unión Europea (París, Francia)</strong>.</li>
             <li><strong>Servicios de envío de correo electrónico</strong> (Resend / EmailJS): utilizados únicamente para notificar su solicitud y responderle.</li>
             <li><strong>Cloudflare Turnstile</strong> (verificación anti-spam del formulario): puede tratar datos técnicos de conexión para distinguir personas de robots.</li>
+            <li><strong>OpenStreetMap (Nominatim)</strong>: si escribe la dirección del evento en el configurador, nuestro servidor la consulta en este servicio para calcular la distancia. No se envía su nombre ni su contacto.</li>
+            <li><strong>Google Maps</strong>: el mapa de la página de contacto solo se carga si usted pulsa «Ver el mapa». En ese momento Google puede recibir su dirección IP e instalar sus propias cookies.</li>
+            <li><strong>Umami</strong> (estadísticas de uso): cuando está activo, mide visitas de forma agregada y sin cookies.</li>
           </ul>
         </section>
 
@@ -101,7 +104,7 @@
           <p>
             Para ejercer cualquiera de estos derechos, puede enviar un correo electrónico a <a
               href="mailto:nadine.tcae@gmail.com"
-              class="text-inaka-gold hover:underline"
+              class="text-inaka-gold-deep hover:underline"
             >nadine.tcae@gmail.com</a> indicando claramente qué derecho desea ejercer.
           </p>
         </section>
@@ -112,6 +115,9 @@
           </h2>
           <p>
             Este sitio web utiliza únicamente <strong>cookies técnicas esenciales</strong>, necesarias para el funcionamiento del sitio (por ejemplo, la sesión del panel de administración o la verificación anti-spam del formulario). No utilizamos cookies publicitarias, de rastreo ni de perfilado. Si en el futuro se incorporasen cookies analíticas, se solicitará su consentimiento previo mediante el gestor de cookies.
+          </p>
+          <p>
+            El configurador guarda en su navegador (almacenamiento local) los productos elegidos, la ocasión y la fecha, para que no pierda su presupuesto si cierra la página. No guarda su nombre, su contacto ni la dirección, y se borra al enviar la solicitud o al pulsar «Vaciar».
           </p>
         </section>
 

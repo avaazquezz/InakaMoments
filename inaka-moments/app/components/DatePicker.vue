@@ -10,7 +10,7 @@
         type="button"
         :disabled="!canGoPrev"
         aria-label="Mes anterior"
-        class="flex h-8 w-8 items-center justify-center rounded-full text-inaka-terra/70 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+        class="flex h-8 w-8 items-center justify-center rounded-full text-inaka-ink/80 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
         @click="goPrev"
       >
         <Icon
@@ -19,14 +19,14 @@
           aria-hidden="true"
         />
       </button>
-      <p class="text-sm font-semibold capitalize text-inaka-terra">
+      <p class="text-sm font-semibold first-letter:uppercase text-inaka-terra">
         {{ monthLabel }}
       </p>
       <button
         type="button"
         :disabled="!canGoNext"
         aria-label="Mes siguiente"
-        class="flex h-8 w-8 items-center justify-center rounded-full text-inaka-terra/70 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+        class="flex h-8 w-8 items-center justify-center rounded-full text-inaka-ink/80 outline-none transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
         @click="goNext"
       >
         <Icon
@@ -37,7 +37,7 @@
       </button>
     </div>
 
-    <div class="mb-1 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-inaka-terra/50">
+    <div class="mb-1 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-inaka-ink/80">
       <span
         v-for="wd in weekdayLabels"
         :key="wd"

@@ -3,7 +3,7 @@
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
       <p
         v-if="eyebrow"
-        class="mb-3 text-sm font-semibold uppercase tracking-widest text-inaka-gold"
+        class="mb-3 text-sm font-semibold uppercase tracking-widest text-inaka-beige"
       >
         {{ eyebrow }}
       </p>
@@ -12,7 +12,7 @@
       </h2>
       <p
         v-if="subtitle"
-        class="mx-auto mb-8 max-w-2xl text-lg text-inaka-cream/70"
+        class="mx-auto mb-8 max-w-2xl text-lg text-inaka-cream/80"
       >
         {{ subtitle }}
       </p>

@@ -36,15 +36,16 @@ const props = withDefaults(defineProps<{
   to?: string
   href?: string
   icon?: string
-  /** solid: terra sobre fondo claro · accent: gold sobre fondo oscuro · outline: contorno sobre fondo oscuro */
-  variant?: 'solid' | 'accent' | 'outline'
+  /** solid: terra sobre fondo claro · accent: gold sobre fondo oscuro · outline: contorno sobre fondo oscuro · ghost: contorno sobre fondo claro */
+  variant?: 'solid' | 'accent' | 'outline' | 'ghost'
 }>(), {
   variant: 'solid',
 })
 
 const variantClasses = computed(() => ({
   solid: 'bg-inaka-terra text-inaka-cream focus-visible:ring-inaka-gold focus-visible:ring-offset-inaka-cream',
-  accent: 'bg-inaka-gold text-inaka-terra focus-visible:ring-inaka-cream focus-visible:ring-offset-inaka-terra',
+  accent: 'bg-inaka-gold text-inaka-ink focus-visible:ring-inaka-cream focus-visible:ring-offset-inaka-terra',
   outline: 'bg-inaka-cream/10 text-inaka-cream ring-1 ring-inaka-cream/40 focus-visible:ring-inaka-cream focus-visible:ring-offset-inaka-terra',
+  ghost: 'text-inaka-terra shadow-none ring-1 ring-inset ring-inaka-terra/40 focus-visible:ring-inaka-gold focus-visible:ring-offset-inaka-cream',
 }[props.variant]))
 </script>

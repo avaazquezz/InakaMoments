@@ -307,3 +307,55 @@ export function computeQuote(
 
   return { lines, itemsSubtotal, adjustments, total, hasConsulta, detallito, hasRental }
 }
+
+// ── Presupuesto a medias guardado en el navegador ──────────────────────────
+
+export interface SavedConfigurator {
+  event_type: string
+  event_date: string
+  far: boolean
+  invitados: string
+  desmontaje: boolean
+  lines: SelectedLine[]
+}
+
+/**
+ * Valida lo que hubiera en localStorage (pudo escribirlo una versión anterior
+ * de la web o modificarse a mano). Devuelve null si no hay nada aprovechable.
+ * Una fecha ya pasada se descarta.
+ */
+export function restoreConfigurator(raw: string | null, todayISO = new Date().toISOString().slice(0, 10)): SavedConfigurator | null {
+  if (!raw) return null
+  let data: Record<string, unknown>
+  try {
+    data = JSON.parse(raw)
+  }
+  catch {
+    return null
+  }
+  if (!data || typeof data !== 'object') return null
+
+  const text = (v: unknown) => (typeof v === 'string' ? v : '')
+  const lines = asArray<Record<string, unknown>>(data.lines).flatMap((l): SelectedLine[] => {
+    if (!l || (l.kind !== 'product' && l.kind !== 'pack') || typeof l.id !== 'string') return []
+    const qty = Math.floor(Number(l.qty))
+    if (!Number.isFinite(qty) || qty < 1) return []
+    return [{
+      kind: l.kind,
+      id: l.id,
+      qty: Math.min(99, qty),
+      tier: text(l.tier) || null,
+      size: text(l.size) || null,
+      options: asArray(l.options).filter((o): o is string => typeof o === 'string'),
+    }]
+  })
+  const date = text(data.event_date)
+  return {
+    event_type: text(data.event_type),
+    event_date: /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= todayISO ? date : '',
+    far: data.far === true,
+    invitados: text(data.invitados),
+    desmontaje: data.desmontaje === true,
+    lines,
+  }
+}
