@@ -2,7 +2,7 @@
 # Inaka Moments — PRODUCCIÓN (detrás de Traefik con TLS Let's Encrypt)
 #
 # En el VPS (una sola vez):  docker network create web
-# Desplegar:                 docker compose -f docker-compose.prod.yml up -d --build
+# Desplegar:                 docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
 #
 # Variables de entorno: .env.production junto a este fichero (ver .env.example).
 # El panel /admin es una RUTA de la misma app: no necesita router propio.
@@ -28,6 +28,12 @@ services:
       - NUXT_PUBLIC_SUPABASE_URL=${SUPABASE_URL:-}
       - NUXT_PUBLIC_SUPABASE_KEY=${SUPABASE_KEY:-}
       - NUXT_SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY:-}
+    # Sin límite, los logs del contenedor crecen hasta llenar el disco del VPS.
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
     networks:
       - web
     labels:

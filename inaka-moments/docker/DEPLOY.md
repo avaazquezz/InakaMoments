@@ -5,7 +5,7 @@ Docker Compose está integrado en la raíz del proyecto con dos entornos:
 | Entorno | Fichero | Comando |
 |---|---|---|
 | **Desarrollo** (por defecto) | `docker-compose.yml` | `docker compose up` |
-| **Producción** (Traefik+TLS) | `docker-compose.prod.yml` | `docker compose -f docker-compose.prod.yml up -d --build` |
+| **Producción** (Traefik+TLS) | `docker-compose.prod.yml` | `docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build` |
 
 Atajos, ambos desde `inaka-moments/` (equivalentes, usa el que prefieras):
 
@@ -76,8 +76,11 @@ Despliegue:
 ```bash
 cd inaka-moments
 # Copiar .env.production al VPS (nunca por git — ver .env.example para los campos) y luego:
-make prod   # ó: docker compose -f docker-compose.prod.yml up -d --build
+make prod   # ó: docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
 ```
+
+> `--env-file .env.production` es imprescindible: el compose lee de ahí `SUPABASE_*` para pasárselas al contenedor.
+> Sin esa opción llegan vacías y la web arranca sin base de datos.
 
 ### Checklist antes de ir a producción de verdad
 
