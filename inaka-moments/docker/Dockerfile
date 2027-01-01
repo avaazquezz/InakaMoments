@@ -27,6 +27,14 @@ RUN npm run build
 # ---- Runner (imagen final) ----
 FROM base AS runner
 
+# Parches de Alpine que la imagen base aún no trae, y fuera los gestores de
+# paquetes: el servidor solo necesita `node`, y el npm empaquetado en la base
+# arrastra CVE propios (cross-spawn, tar, pacote, sigstore...).
+RUN apk upgrade --no-cache \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+           /usr/local/bin/yarn /usr/local/bin/yarnpkg
+
 # Usuario no-root por seguridad
 RUN addgroup -g 1001 -S nodejs && adduser -S nodeapp -u 1001
 
