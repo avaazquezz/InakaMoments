@@ -1,17 +1,16 @@
 <template>
   <main>
     <PageHero
-      eyebrow="Todo pensado, todo incluido"
       title="Packs completos"
       subtitle="Combinaciones cerradas de nuestros productos favoritos, listas para montar el día de tu evento a un precio redondo."
     />
 
     <!-- Packs -->
-    <section class="py-16 bg-white">
+    <section class="bg-white py-10 sm:py-14">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div
           v-if="pending"
-          class="py-20 text-center text-inaka-terra/50"
+          class="py-20 text-center text-inaka-ink/80"
         >
           Cargando packs…
         </div>
@@ -19,19 +18,18 @@
         <div
           v-else-if="packs.length"
           class="grid grid-cols-1 gap-8"
-          :class="packs.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-xl'"
+          :class="packs.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-2xl'"
         >
           <NuxtLink
             v-for="pack in packs"
             :key="pack.id"
             :to="`/packs/${pack.slug}`"
-            class="group relative flex flex-col overflow-hidden rounded-3xl bg-inaka-cream shadow-sm ring-1 ring-inaka-nude transition-all hover:shadow-md hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-inaka-gold"
+            class="group relative flex flex-col overflow-hidden rounded-3xl bg-inaka-cream shadow-card outline-none transition-shadow hover:shadow-lift focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >
-            <div class="absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-inaka-gold/0 via-inaka-gold to-inaka-gold/0 opacity-0 transition-opacity group-hover:opacity-100" />
-            <div class="relative aspect-[16/9] overflow-hidden bg-inaka-nude/40">
+            <div class="relative aspect-[10/9] overflow-hidden bg-inaka-nude/40">
               <NuxtImg
-                v-if="packImage(pack)"
-                :src="packImage(pack)!"
+                v-if="catalogImageUrl(pack)"
+                :src="catalogImageUrl(pack)!"
                 :alt="pack.name"
                 loading="lazy"
                 sizes="sm:100vw md:50vw lg:500px"
@@ -39,7 +37,7 @@
               />
               <ProductImagePlaceholder v-else />
             </div>
-            <div class="flex flex-1 flex-col p-8">
+            <div class="flex flex-1 flex-col p-6 sm:p-8">
               <div class="mb-4 flex items-start justify-between gap-4">
                 <h2 class="text-2xl font-bold text-inaka-terra">{{ pack.name }}</h2>
                 <span
@@ -49,12 +47,12 @@
                   {{ formatEUR(pack.price) }}
                 </span>
               </div>
-              <p class="mb-5 text-inaka-terra/65 leading-relaxed">{{ pack.description }}</p>
+              <p class="mb-5 text-inaka-ink/80 leading-relaxed">{{ pack.description }}</p>
               <ul class="mb-6 flex flex-col gap-2">
                 <li
                   v-for="item in packIncludes(pack)"
                   :key="item"
-                  class="flex items-start gap-2 text-sm text-inaka-terra/60"
+                  class="flex items-start gap-2 text-sm text-inaka-ink/80"
                 >
                   <Icon
                     name="lucide:check"
@@ -64,7 +62,7 @@
                   {{ item }}
                 </li>
               </ul>
-              <span class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-inaka-gold transition-transform group-hover:translate-x-0.5">
+              <span class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-inaka-gold-deep transition-transform group-hover:translate-x-0.5">
                 Ver pack completo
                 <Icon
                   name="lucide:arrow-right"
@@ -85,7 +83,7 @@
             class="mb-4 h-12 w-12 text-inaka-terra/30"
             aria-hidden="true"
           />
-          <p class="text-inaka-terra/60 text-lg">
+          <p class="text-inaka-ink/80 text-lg">
             Estamos preparando nuevos packs. ¡Vuelve pronto!
           </p>
         </div>
@@ -133,9 +131,4 @@ const { data: packs, pending } = usePacks()
 useJsonLd('packs-list', () => buildItemListSchema(
   packs.value.map(pk => ({ name: pk.name, url: `https://inakamoments.com/packs/${pk.slug}` })),
 ))
-
-function packImage(pack: Pack): string | null {
-  const imgs = jsonArray(pack.images)
-  return imgs.length ? storagePublicUrl('catalog-media', imgs[0]!) : null
-}
 </script>

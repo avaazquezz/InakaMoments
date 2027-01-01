@@ -139,6 +139,17 @@ Regla de oro: los secretos de servidor van en `runtimeConfig` privado y
 **jamás** con prefijo `NUXT_PUBLIC_`. (Stripe se descartó en Fase 5 — señal
 por Bizum manual — así que no hay `STRIPE_*` que añadir.)
 
+> **`NUXT_ADMIN_ALLOWED_EMAILS` es obligatoria en producción.** Si está vacía, el panel `/admin` queda cerrado para todos.
+
+### Migraciones: primero el código, después la base de datos
+
+`20270101120000_public_read_hardening.sql` quita a los visitantes el permiso de leer datos privados (email de quien
+deja una reseña, token del enlace, teléfono Bizum). La versión anterior de la web todavía los pide, así que el orden es:
+
+1. Despliega esta versión del código y comprueba que la home carga.
+2. Aplica la migración (`supabase db push` o pegándola en el SQL Editor).
+3. Comprueba que la home y `/resenas` siguen cargando.
+
 ## 5. Healthcheck y operación
 
 - Endpoint: `GET /api/health` → `{ "status": "ok", "timestamp": "..." }`.

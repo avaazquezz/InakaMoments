@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDaysISO, formatISODate, todayISO } from './dates'
+import { addDaysISO, formatISODate, isValidISODate, todayISO } from './dates'
 
 describe('formatISODate', () => {
   it('serializa usando componentes locales, no toISOString/UTC', () => {
@@ -10,6 +10,21 @@ describe('formatISODate', () => {
   })
   it('cruza el límite de año correctamente', () => {
     expect(formatISODate(new Date(2025, 11, 31))).toBe('2025-12-31')
+  })
+})
+
+describe('isValidISODate', () => {
+  it('acepta fechas reales, incluido el 29 de febrero bisiesto', () => {
+    expect(isValidISODate('2027-06-10')).toBe(true)
+    expect(isValidISODate('2028-02-29')).toBe(true)
+  })
+  it('rechaza fechas con buen formato que no existen', () => {
+    expect(isValidISODate('2027-99-99')).toBe(false)
+    expect(isValidISODate('2027-02-29')).toBe(false)
+  })
+  it('rechaza otros formatos', () => {
+    expect(isValidISODate('10/06/2027')).toBe(false)
+    expect(isValidISODate('')).toBe(false)
   })
 })
 

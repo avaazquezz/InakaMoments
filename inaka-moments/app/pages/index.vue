@@ -1,36 +1,17 @@
 <template>
   <main>
-    <!-- 1 · Portada -->
     <HeroSection />
-
-    <!-- 2 · Sobre nosotras -->
-    <AboutSection />
-
-    <!-- 3 · Propuesta de valor / condiciones claras -->
-    <WhyInakaSection />
-
-    <!-- 4 · Ocasiones (enlaces SEO) -->
     <OccasionsSection />
-
-    <!-- 5 · Catálogo (teaser → configurador) -->
     <CatalogTeaser />
-
-    <!-- 6 · Momentos reales (galería) -->
-    <SocialProofGallery />
-
-    <!-- 7 · Cómo funciona -->
+    <PackSpotlight />
     <HowItWorksSection />
-
-    <!-- 8 · Reseñas (se autooculta si no hay publicadas) -->
+    <!-- Galería y reseñas se autoocultan mientras no haya contenido real -->
+    <SocialProofGallery />
     <TestimonialsSection />
-
-    <!-- 9 · Zona de servicio (SEO local) -->
+    <WhyInakaSection />
+    <AboutSection />
     <ServiceAreaSection />
-
-    <!-- 10 · Preguntas frecuentes -->
     <FaqTeaserSection />
-
-    <!-- 11 · Cierre / CTA final -->
     <FinalCtaSection />
   </main>
 </template>

@@ -9,7 +9,7 @@
         <h1 class="mb-4 font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
           {{ error.statusCode === 404 ? 'Página no encontrada' : 'Algo ha salido mal' }}
         </h1>
-        <p class="mx-auto mb-10 max-w-md text-lg text-inaka-terra/60">
+        <p class="mx-auto mb-10 max-w-md text-lg text-inaka-ink/80">
           {{ error.statusCode === 404
             ? 'Lo sentimos, la página que buscas no existe o ha sido movida.'
             : 'Ha ocurrido un error inesperado. Vuelve al inicio e inténtalo de nuevo.' }}

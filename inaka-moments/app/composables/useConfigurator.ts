@@ -2,6 +2,7 @@ import {
   buildCatalog,
   computeQuote,
   normalizeRules,
+  restoreConfigurator,
   resolveTier,
   round2,
   type ComputedQuote,
@@ -47,6 +48,8 @@ export interface ConfiguratorState {
   lines: SelectedLine[]
 }
 
+const STORAGE_KEY = 'inaka-presupuesto'
+
 function emptyState(): ConfiguratorState {
   return { event_type: '', event_date: '', far: false, location: '', distance_km: null, invitados: '', desmontaje: false, lines: [] }
 }
@@ -61,7 +64,7 @@ export function useConfigurator() {
 
   // Datos públicos (SSR, cacheados por clave; se reutilizan si ya se cargaron)
   const { data: products, pending: productsPending } = useProducts()
-  const { data: packs } = usePacks()
+  const { data: packs, pending: packsPending } = usePacks()
   const { data: settings } = useSiteSection<Record<string, unknown>>('settings', {})
 
   const rules = computed<ConfiguratorRules>(() => normalizeRules(settings.value))
@@ -165,11 +168,39 @@ export function useConfigurator() {
     state.value = emptyState()
   }
 
+  // ── Guardado local ────────────────────────────────────────────────────────
+  // El presupuesto a medias sobrevive a recargar o cerrar la pestaña. Solo se
+  // guarda la selección: ni la dirección ni los datos de contacto.
+
+  function save() {
+    const { location: _l, distance_km: _d, ...rest } = state.value
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rest))
+    }
+    catch { /* almacenamiento bloqueado o lleno: el configurador sigue funcionando */ }
+  }
+
+  function restore() {
+    if (state.value.lines.length || state.value.event_type) return
+    try {
+      const saved = restoreConfigurator(localStorage.getItem(STORAGE_KEY))
+      if (saved) state.value = { ...emptyState(), ...saved }
+    }
+    catch { /* almacenamiento bloqueado */ }
+  }
+
+  /** Descarta líneas cuyo producto o pack ya no está a la venta. */
+  function pruneMissing() {
+    const vigentes = state.value.lines.filter(l => describeLine(l) !== null)
+    if (vigentes.length !== state.value.lines.length) state.value.lines = vigentes
+  }
+
   return {
     state,
     products,
     packs,
     productsPending,
+    packsPending,
     rules,
     quote,
     count,
@@ -181,5 +212,8 @@ export function useConfigurator() {
     countOf,
     describeLine,
     clear,
+    save,
+    restore,
+    pruneMissing,
   }
 }

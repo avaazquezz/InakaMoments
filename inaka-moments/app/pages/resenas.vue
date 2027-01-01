@@ -11,7 +11,7 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div
           v-if="pending"
-          class="py-20 text-center text-inaka-terra/50"
+          class="py-20 text-center text-inaka-ink/80"
         >
           Cargando…
         </div>
@@ -30,16 +30,15 @@
               class="mb-3 flex gap-0.5"
               :aria-label="`${t.rating} de 5 estrellas`"
             >
-              <Icon
+              <span
                 v-for="s in 5"
                 :key="s"
-                name="lucide:star"
-                class="h-4 w-4"
+                class="text-lg leading-none"
                 :class="s <= (t.rating ?? 0) ? 'text-inaka-gold' : 'text-inaka-nude'"
                 aria-hidden="true"
-              />
+              >★</span>
             </div>
-            <blockquote class="flex-1 text-inaka-terra/75 leading-relaxed">
+            <blockquote class="flex-1 text-inaka-ink/80 leading-relaxed">
               "{{ t.quote }}"
             </blockquote>
             <figcaption class="mt-5 flex items-center gap-3">
@@ -52,7 +51,7 @@
                 </p>
                 <p
                   v-if="t.event_type"
-                  class="text-xs text-inaka-terra/50"
+                  class="text-xs text-inaka-ink/80"
                 >
                   {{ EVENT_TYPE_LABELS[t.event_type] }}
                 </p>
@@ -74,7 +73,7 @@
           <h2 class="mb-3 font-display text-2xl font-bold text-inaka-terra">
             Aún estamos recopilando reseñas
           </h2>
-          <p class="text-inaka-terra/60 leading-relaxed mb-8">
+          <p class="text-inaka-ink/80 leading-relaxed mb-8">
             Somos un negocio joven y cada evento cuenta. ¿Celebraste con nosotras?
             Nos haría muchísima ilusión conocer tu experiencia.
           </p>

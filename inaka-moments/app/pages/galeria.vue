@@ -6,8 +6,11 @@
       subtitle="Cada evento que decoramos es una historia única. Explora nuestra colección de trabajos."
     />
 
-    <!-- Filters -->
-    <section class="sticky top-[73px] z-30 bg-inaka-cream/95 backdrop-blur-sm border-b border-inaka-nude py-4">
+    <!-- Filtros: solo si hay más de una ocasión que filtrar -->
+    <section
+      v-if="filtros.length > 2"
+      class="sticky top-[72px] z-30 bg-inaka-cream/95 backdrop-blur-sm border-b border-inaka-nude py-4"
+    >
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button
@@ -18,7 +21,7 @@
             class="rounded-full px-5 py-2 text-sm font-medium transition-all duration-200"
             :class="filtroActivo === filtro.value
               ? 'bg-inaka-terra text-inaka-cream'
-              : 'bg-inaka-nude/60 text-inaka-terra/70 hover:bg-inaka-nude'"
+              : 'bg-inaka-nude/60 text-inaka-ink/80 hover:bg-inaka-nude'"
             @click="filtroActivo = filtro.value"
           >
             {{ filtro.label }}
@@ -39,7 +42,7 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div
           v-if="pending"
-          class="py-20 text-center text-inaka-terra/50"
+          class="py-20 text-center text-inaka-ink/80"
         >
           Cargando galería…
         </div>
@@ -54,7 +57,7 @@
             v-for="grupo in albumesFiltrados"
             :key="grupo.id"
             type="button"
-            class="group relative overflow-hidden rounded-2xl shadow-md aspect-[4/5] bg-inaka-beige text-left"
+            class="group relative overflow-hidden rounded-2xl shadow-card aspect-[4/5] bg-inaka-beige text-left outline-none focus-visible:ring-2 focus-visible:ring-inaka-gold focus-visible:ring-offset-2"
             @click="abrirAlbum(grupo)"
           >
             <NuxtImg
@@ -75,17 +78,44 @@
               />
               {{ grupo.images.length }}
             </span>
-            <div class="absolute inset-0 bg-gradient-to-t from-inaka-terra/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div class="absolute inset-x-0 bottom-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+            <div class="absolute inset-x-0 bottom-0 p-5">
               <span class="text-inaka-cream text-sm font-semibold">{{ grupo.title }}</span>
-              <span class="block text-inaka-cream/70 text-xs mt-1">{{ EVENT_TYPE_LABELS[grupo.event_type] ?? grupo.event_type }}</span>
+              <span class="block text-inaka-cream/80 text-xs mt-1">{{ EVENT_TYPE_LABELS[grupo.event_type] ?? grupo.event_type }}</span>
             </div>
           </button>
         </TransitionGroup>
 
-        <!-- Empty state -->
+        <!-- Sin fotos publicadas todavía -->
         <div
-          v-if="!pending && albumesFiltrados.length === 0"
+          v-if="!pending && imagenes.length === 0"
+          class="mx-auto flex max-w-xl flex-col items-center py-10 text-center"
+        >
+          <h2 class="text-balance font-display text-2xl font-bold text-inaka-terra sm:text-3xl">
+            Mira nuestros montajes en Instagram
+          </h2>
+          <p class="mt-3 text-inaka-ink/80">
+            Estamos preparando los álbumes de esta galería. Mientras tanto, puedes ver nuestro trabajo en Instagram o explorar el catálogo.
+          </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <BaseButtonLink
+              :href="contacto.instagram"
+              icon="lucide:instagram"
+            >
+              Ver Instagram
+            </BaseButtonLink>
+            <BaseButtonLink
+              to="/catalogo"
+              variant="ghost"
+              :icon="undefined"
+            >
+              Ver el catálogo
+            </BaseButtonLink>
+          </div>
+        </div>
+
+        <div
+          v-else-if="!pending && albumesFiltrados.length === 0"
           class="flex flex-col items-center justify-center py-20 text-center"
         >
           <Icon
@@ -93,7 +123,7 @@
             class="mb-4 h-12 w-12 text-inaka-terra/30"
             aria-hidden="true"
           />
-          <p class="text-inaka-terra/60 text-lg">
+          <p class="text-inaka-ink/80 text-lg">
             No hay imágenes en esta categoría todavía.
           </p>
           <button
@@ -108,7 +138,7 @@
     </section>
 
     <CtaBand
-      title="¿Te imaginas tu evento en nuestra galería?"
+      title="¿Te imaginas tu evento aquí?"
       subtitle="Cada celebración es especial. Háblanos de la tuya y diseñamos juntos algo que nadie más tendrá."
       cta-label="Configurar mi presupuesto"
       cta-to="/configurador"
@@ -119,6 +149,7 @@
       <Transition name="lightbox-fade">
         <div
           v-if="albumAbierto"
+          ref="visor"
           class="fixed inset-0 z-[150] flex items-center justify-center bg-inaka-terra/90 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
@@ -178,7 +209,7 @@
               <span class="text-sm font-semibold">{{ albumAbierto.title }}</span>
               <span
                 v-if="albumAbierto.images.length > 1"
-                class="ml-2 text-xs text-inaka-cream/70"
+                class="ml-2 text-xs text-inaka-cream/80"
               >
                 {{ indiceActivo + 1 }} / {{ albumAbierto.images.length }}
               </span>
@@ -204,6 +235,7 @@ useHead({
 })
 
 const { data: imagenes, pending } = useGalleryImages()
+const { data: contacto } = useSiteSection('contacto', { instagram: 'https://www.instagram.com/inaka.moments' })
 
 const filtroActivo = ref('todos')
 
@@ -241,6 +273,8 @@ const albumesFiltrados = computed<AlbumGrupo[]>(() => {
 })
 
 const albumAbierto = ref<AlbumGrupo | null>(null)
+const visor = ref<HTMLElement | null>(null)
+useDialogFocus(computed(() => albumAbierto.value !== null), visor, () => cerrarAlbum())
 const indiceActivo = ref(0)
 const fotoActiva = computed(() => albumAbierto.value!.images[indiceActivo.value])
 
@@ -263,8 +297,7 @@ function fotoAnterior() {
 
 function onKeydown(e: KeyboardEvent) {
   if (!albumAbierto.value) return
-  if (e.key === 'Escape') cerrarAlbum()
-  else if (e.key === 'ArrowRight') fotoSiguiente()
+  if (e.key === 'ArrowRight') fotoSiguiente()
   else if (e.key === 'ArrowLeft') fotoAnterior()
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))

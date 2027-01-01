@@ -1,101 +1,108 @@
 <template>
-  <header class="w-full border-b border-inaka-nude bg-inaka-cream sticky top-0 z-50">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-      <!-- Logo -->
+  <header
+    class="sticky top-0 z-50 w-full border-b border-inaka-nude bg-inaka-cream"
+    @keydown.esc="cerrarMenu"
+  >
+    <!-- Altura fija de 72px: las barras de filtros y pasos se anclan justo debajo (top-[72px]) -->
+    <div class="mx-auto flex h-[71px] max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
       <NuxtLink
         to="/"
-        aria-label="Inaka Moments — inicio"
-        class="relative z-50"
+        aria-label="Inaka Moments, inicio"
+        class="flex shrink-0 items-center gap-2.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-inaka-gold"
       >
         <NuxtImg
-          src="/logo.png"
-          alt="Inaka Moments"
-          class="h-14 w-auto"
-          width="112"
-          height="112"
+          src="/logo-mark.png"
+          alt=""
+          class="h-12 w-12"
+          width="48"
+          height="48"
+          densities="x1 x2"
           format="webp"
           loading="eager"
         />
+        <span class="font-display text-lg font-bold leading-none text-inaka-terra lg:text-xl">Inaka Moments</span>
       </NuxtLink>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden items-center gap-6 md:flex">
+      <nav
+        class="hidden items-center gap-6 lg:flex"
+        aria-label="Principal"
+      >
         <NuxtLink
           v-for="link in navLinks"
           :key="link.to"
           :to="link.to"
-          class="rounded text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inaka-gold"
-          :class="isActive(link.to) ? 'text-inaka-terra' : 'text-inaka-terra/70 hover:text-inaka-terra'"
+          :aria-current="isActive(link.to) ? 'page' : undefined"
+          class="rounded py-1 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inaka-gold"
+          :class="isActive(link.to)
+            ? 'text-inaka-terra underline decoration-inaka-gold decoration-2 underline-offset-8'
+            : 'text-inaka-ink/80 hover:text-inaka-terra'"
         >
           {{ link.label }}
         </NuxtLink>
       </nav>
 
-      <!-- Desktop CTA -->
-      <div class="hidden md:block">
-        <a
-          :href="catalogPdfUrl"
-          target="_blank"
-          rel="noopener"
-          class="rounded-md border border-inaka-terra px-4 py-2 text-sm font-medium text-inaka-terra outline-none transition-colors hover:bg-inaka-nude focus-visible:ring-2 focus-visible:ring-inaka-gold"
+      <div class="flex items-center gap-2">
+        <NuxtLink
+          to="/configurador"
+          class="hidden whitespace-nowrap rounded-md bg-inaka-terra px-4 py-2.5 text-sm font-semibold text-inaka-cream outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-inaka-gold focus-visible:ring-offset-2 focus-visible:ring-offset-inaka-cream sm:block"
         >
-          Catálogo PDF
-        </a>
+          Pedir presupuesto
+        </NuxtLink>
+        <button
+          ref="botonMenu"
+          type="button"
+          class="flex h-11 w-11 items-center justify-center rounded-lg text-inaka-terra outline-none focus-visible:ring-2 focus-visible:ring-inaka-gold lg:hidden"
+          :aria-expanded="menuAbierto"
+          aria-controls="menu-movil"
+          :aria-label="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
+          @click="menuAbierto = !menuAbierto"
+        >
+          <Icon
+            :name="menuAbierto ? 'lucide:x' : 'lucide:menu'"
+            class="h-6 w-6"
+            aria-hidden="true"
+          />
+        </button>
       </div>
-
-      <!-- Mobile hamburger button -->
-      <button
-        type="button"
-        class="relative z-50 flex h-10 w-10 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-inaka-gold md:hidden"
-        :aria-expanded="menuAbierto"
-        aria-label="Abrir menú de navegación"
-        @click="menuAbierto = !menuAbierto"
-      >
-        <span class="sr-only">Menú</span>
-        <div class="flex flex-col justify-center items-center w-5 h-5">
-          <span
-            class="block h-0.5 w-5 bg-inaka-terra transition-all duration-300"
-            :class="menuAbierto ? 'rotate-45 translate-y-[7px]' : 'rotate-0 translate-y-0'"
-          />
-          <span
-            class="block h-0.5 w-5 bg-inaka-terra transition-all duration-300 mt-1.5"
-            :class="menuAbierto ? 'opacity-0 -translate-x-2' : 'opacity-100 translate-x-0'"
-          />
-          <span
-            class="block h-0.5 w-5 bg-inaka-terra transition-all duration-300 mt-1.5"
-            :class="menuAbierto ? '-rotate-45 -translate-y-[7px]' : 'rotate-0 translate-y-0'"
-          />
-        </div>
-      </button>
     </div>
 
-    <!-- Mobile menu overlay -->
     <Transition name="menu-fade">
       <div
         v-if="menuAbierto"
-        class="fixed inset-0 top-[73px] z-40 flex flex-col bg-inaka-cream/98 backdrop-blur-sm md:hidden"
+        id="menu-movil"
+        class="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col overflow-y-auto bg-inaka-cream lg:hidden"
       >
-        <nav class="flex flex-col gap-1 px-4 py-6">
+        <nav
+          class="flex flex-col px-4 py-4"
+          aria-label="Principal"
+        >
           <NuxtLink
             v-for="link in navLinks"
             :key="link.to"
             :to="link.to"
-            class="rounded-lg px-4 py-3 text-base font-medium outline-none transition-colors hover:bg-inaka-nude focus-visible:ring-2 focus-visible:ring-inaka-gold"
-            :class="isActive(link.to) ? 'text-inaka-terra bg-inaka-nude/60' : 'text-inaka-terra'"
+            :aria-current="isActive(link.to) ? 'page' : undefined"
+            class="border-b border-inaka-nude px-2 py-4 font-display text-xl font-bold text-inaka-terra outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-inaka-gold"
+            :class="{ 'text-inaka-mauve-deep': isActive(link.to) }"
             @click="menuAbierto = false"
           >
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <div class="border-t border-inaka-nude px-4 py-6">
+        <div class="mt-auto flex flex-col gap-3 px-4 pb-8 pt-4">
+          <BaseButtonLink
+            to="/configurador"
+            @click="menuAbierto = false"
+          >
+            Pedir presupuesto
+          </BaseButtonLink>
           <a
             :href="catalogPdfUrl"
             target="_blank"
             rel="noopener"
-            class="block w-full rounded-md border border-inaka-terra px-4 py-3 text-center text-sm font-medium text-inaka-terra outline-none transition-colors hover:bg-inaka-nude focus-visible:ring-2 focus-visible:ring-inaka-gold"
+            class="rounded-md px-4 py-3 text-center text-sm font-semibold text-inaka-terra underline decoration-inaka-gold decoration-2 underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-inaka-gold"
             @click="menuAbierto = false"
           >
-            Descargar Catálogo PDF
+            Descargar el catálogo en PDF
           </a>
         </div>
       </div>
@@ -107,27 +114,38 @@
 import { CATALOG_PDF_PATH } from '~~/shared/catalogPdf'
 
 const menuAbierto = ref(false)
+const botonMenu = ref<HTMLButtonElement | null>(null)
 const catalogPdfUrl = storagePublicUrl('catalog', CATALOG_PDF_PATH)
 
 const navLinks = [
-  { to: '/', label: 'Inicio' },
   { to: '/catalogo', label: 'Catálogo' },
   { to: '/packs', label: 'Packs' },
-  { to: '/configurador', label: 'Presupuesto' },
   { to: '/galeria', label: 'Galería' },
   { to: '/como-funciona', label: 'Cómo funciona' },
   { to: '/contacto', label: 'Contacto' },
 ]
 
-// Close menu on route change
 const route = useRoute()
 watch(() => route.path, () => {
   menuAbierto.value = false
 })
 
+// Con el menú abierto la página de detrás no debe desplazarse.
+watch(menuAbierto, (abierto) => {
+  document.documentElement.style.overflow = abierto ? 'hidden' : ''
+})
+onBeforeUnmount(() => {
+  document.documentElement.style.overflow = ''
+})
+
+function cerrarMenu() {
+  if (!menuAbierto.value) return
+  menuAbierto.value = false
+  botonMenu.value?.focus()
+}
+
 function isActive(to: string): boolean {
-  if (to === '/') return route.path === '/'
-  return route.path.startsWith(to)
+  return route.path === to || route.path.startsWith(`${to}/`)
 }
 </script>
 

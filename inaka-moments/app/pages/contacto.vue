@@ -7,7 +7,7 @@
     />
 
     <!-- Info + Mapa -->
-    <section class="py-20 bg-white">
+    <section class="bg-white py-14 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-16 lg:grid-cols-2">
           <!-- Info contacto -->
@@ -31,7 +31,7 @@
                     </p>
                     <a
                       :href="`mailto:${contacto.email}`"
-                      class="text-inaka-terra/65 hover:text-inaka-terra transition-colors"
+                      class="text-inaka-ink/80 hover:text-inaka-terra transition-colors"
                     >
                       {{ contacto.email }}
                     </a>
@@ -54,9 +54,17 @@
                     </p>
                     <a
                       :href="`tel:${contacto.telefono}`"
-                      class="text-inaka-terra/65 hover:text-inaka-terra transition-colors"
+                      class="text-inaka-ink/80 hover:text-inaka-terra transition-colors"
                     >
                       {{ contacto.telefono }}
+                    </a>
+                    <a
+                      :href="whatsappUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ml-3 font-semibold text-inaka-terra underline decoration-inaka-gold decoration-2 underline-offset-4"
+                    >
+                      Escribir por WhatsApp
                     </a>
                   </div>
                 </li>
@@ -72,7 +80,7 @@
                     <p class="text-sm font-semibold text-inaka-terra">
                       Ubicación
                     </p>
-                    <p class="text-inaka-terra/65">
+                    <p class="text-inaka-ink/80">
                       {{ contacto.ubicacion }}
                     </p>
                   </div>
@@ -93,7 +101,7 @@
                       :href="contacto.instagram"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-inaka-terra/65 hover:text-inaka-terra transition-colors"
+                      class="text-inaka-ink/80 hover:text-inaka-terra transition-colors"
                     >
                       {{ igHandle }}
                     </a>
@@ -111,26 +119,44 @@
                 <p class="text-sm font-semibold text-inaka-terra">
                   {{ contacto.horario.disponibilidad }}
                 </p>
-                <p class="mt-1 text-sm text-inaka-terra/70">
+                <p class="mt-1 text-sm text-inaka-ink/80">
                   {{ contacto.horario.mensaje }}
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Mapa decorativo -->
-          <div class="rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-inaka-beige relative">
+          <!-- El mapa de Google instala cookies: solo se carga si la persona lo pide -->
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-inaka-nude/50">
             <iframe
+              v-if="mapaVisible"
               src="https://www.google.com/maps?q=41.5171106,1.8989255&z=13&output=embed"
               width="100%"
               height="100%"
               style="border:0;"
               :allowfullscreen="true"
-              loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              title="Ubicación Inaka Moments — Abrera, Cataluña"
+              title="Mapa de Abrera, Cataluña"
               class="absolute inset-0"
             />
+            <div
+              v-else
+              class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center"
+            >
+              <p class="font-display text-2xl font-bold text-inaka-terra">
+                {{ contacto.ubicacion }}
+              </p>
+              <button
+                type="button"
+                class="mt-1 rounded-md bg-inaka-terra px-6 py-3 text-sm font-semibold text-inaka-cream outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-inaka-gold focus-visible:ring-offset-2"
+                @click="mapaVisible = true"
+              >
+                Ver el mapa
+              </button>
+              <p class="max-w-xs text-xs text-inaka-ink/80">
+                Al abrirlo se carga Google Maps, que puede usar sus propias cookies.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -176,6 +202,14 @@ const { data: contacto } = useSiteSection('contacto', {
     disponibilidad: 'Respondemos en menos de 24 horas, todos los días',
     mensaje: 'Ofrecemos la máxima calidad de servicio a nuestros clientes en todo momento.',
   },
+})
+
+const mapaVisible = ref(false)
+
+/** wa.me exige el número con prefijo y solo cifras; sin prefijo se asume España. */
+const whatsappUrl = computed(() => {
+  const cifras = contacto.value.telefono.replace(/\D/g, '').replace(/^00/, '')
+  return `https://wa.me/${cifras.length === 9 ? `34${cifras}` : cifras}`
 })
 
 const igHandle = computed(() => `@${contacto.value.instagram.split('/').filter(Boolean).pop()}`)

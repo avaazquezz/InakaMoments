@@ -1,3 +1,4 @@
+import { normalizeRules } from '~~/shared/configurator'
 import { EVENT_TYPE_LABELS, type EventType } from '~~/shared/eventTypes'
 
 /** POST /api/admin/quotes/[id]/send — reenvía el resumen del presupuesto al cliente. */
@@ -6,9 +7,10 @@ export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
   const supabase = useSupabaseAdmin(event)
 
-  const [quoteRes, itemsRes] = await Promise.all([
+  const [quoteRes, itemsRes, settingsRes] = await Promise.all([
     supabase.from('quotes').select('*').eq('id', id!).maybeSingle(),
-    supabase.from('quote_items').select('*').eq('quote_id', id!).order('created_at', { ascending: true }),
+    supabase.from('quote_items').select('*, product:products(is_rental)').eq('quote_id', id!).order('created_at', { ascending: true }),
+    supabase.from('site_content').select('data').eq('section', 'settings').maybeSingle(),
   ])
 
   if (quoteRes.error || !quoteRes.data) {
@@ -35,7 +37,8 @@ export default defineEventHandler(async (event) => {
     itemsSubtotal: q.subtotal,
     total: q.total,
     hasConsulta: items.some(i => i.line_total == null) || ((q.adjustments as { amount: number | null }[]) ?? []).some(a => a.amount == null),
-    hasRental: false,
+    hasRental: items.some(i => (i.product as unknown as { is_rental: boolean } | null)?.is_rental),
+    umbralDetallito: normalizeRules(settingsRes.data?.data as Record<string, unknown> | null).umbral_detallito,
     message: q.notes ?? undefined,
   })
 

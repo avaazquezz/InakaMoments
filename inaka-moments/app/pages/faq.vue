@@ -11,7 +11,7 @@
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div
           v-if="pending"
-          class="py-20 text-center text-inaka-terra/50"
+          class="py-20 text-center text-inaka-ink/80"
         >
           Cargando…
         </div>
@@ -24,7 +24,7 @@
             v-for="grupo in grupos"
             :key="grupo.categoria"
           >
-            <h2 class="mb-4 text-sm font-semibold uppercase tracking-widest text-inaka-gold">
+            <h2 class="mb-4 text-sm font-semibold uppercase tracking-widest text-inaka-gold-deep">
               {{ grupo.label }}
             </h2>
             <div class="flex flex-col gap-3">
@@ -41,7 +41,7 @@
                     aria-hidden="true"
                   />
                 </summary>
-                <p class="px-6 pb-5 text-inaka-terra/70 leading-relaxed">
+                <p class="px-6 pb-5 text-inaka-ink/80 leading-relaxed">
                   {{ faq.answer }}
                 </p>
               </details>

@@ -74,11 +74,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
-      // Umami Cloud: sin NUXT_PUBLIC_UMAMI_WEBSITE_ID (sin cuenta creada
-      // todavía) no se inyecta el script — ni en dev ni en prod.
-      script: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID
-        ? [{ 'src': 'https://cloud.umami.is/script.js', 'defer': true, 'data-website-id': process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID }]
-        : [],
     },
   },
   css: [
@@ -100,7 +95,7 @@ export default defineNuxtConfig({
     resendApiKey: '', // NUXT_RESEND_API_KEY (si vacío → sin email server-side)
     emailFrom: 'Inaka Moments <onboarding@resend.dev>', // NUXT_EMAIL_FROM (dominio verificado en prod)
     emailBusiness: 'nadine.tcae@gmail.com', // NUXT_EMAIL_BUSINESS (aviso de nuevos leads)
-    adminAllowedEmails: '', // NUXT_ADMIN_ALLOWED_EMAILS (coma-separado; vacío = sin restricción)
+    adminAllowedEmails: '', // NUXT_ADMIN_ALLOWED_EMAILS (coma-separado; en producción es obligatorio: vacío = nadie entra)
     public: {
       emailjsServiceId: '',
       emailjsTemplateId: '',
@@ -109,7 +104,7 @@ export default defineNuxtConfig({
       sentry: {
         dsn: process.env.NUXT_PUBLIC_SENTRY_DSN || '', // vacío → SDK no-op, sin cuenta de Sentry todavía
       },
-      umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID || '', // vacío → no se carga el script
+      umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID || '', // vacío → no se carga el script (ver app/layouts/default.vue)
     },
   },
   routeRules: {

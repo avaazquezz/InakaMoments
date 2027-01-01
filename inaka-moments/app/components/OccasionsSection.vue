@@ -1,38 +1,35 @@
 <template>
   <section
     v-if="ocasiones.length"
-    class="py-20 bg-inaka-cream sm:py-24"
+    class="bg-white py-16 sm:py-20"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-12 text-center">
-        <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-inaka-gold">
-          Para cada momento
-        </p>
-        <h2 class="font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
-          ¿Qué celebras?
-        </h2>
-        <p class="mx-auto mt-3 max-w-2xl text-inaka-terra/65">
-          Diseñamos la decoración perfecta para cada tipo de evento. Encuentra ideas para el tuyo.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        <NuxtLink
+      <SectionHeading
+        title="¿Qué celebras?"
+        subtitle="Cada ocasión tiene sus ideas, sus productos recomendados y su precio orientativo."
+      />
+      <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <li
           v-for="oc in ocasiones"
           :key="oc.slug"
-          :to="`/ocasiones/${oc.slug}`"
-          class="group flex flex-col items-center gap-3 rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-inaka-nude outline-none transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-inaka-gold"
         >
-          <Icon
-            :name="icon(oc.event_type)"
-            class="h-9 w-9 text-inaka-gold transition-transform duration-200 group-hover:scale-110"
-            aria-hidden="true"
-          />
-          <span class="text-sm font-bold text-inaka-terra group-hover:text-inaka-gold transition-colors">
-            {{ EVENT_TYPE_LABELS[oc.event_type] ?? oc.title }}
-          </span>
-        </NuxtLink>
-      </div>
+          <NuxtLink
+            :to="`/ocasiones/${oc.slug}`"
+            class="group flex h-full items-center gap-3 rounded-2xl bg-inaka-cream p-3 outline-none ring-1 ring-inaka-nude transition-colors hover:bg-inaka-nude/50 focus-visible:ring-2 focus-visible:ring-inaka-gold sm:p-4"
+          >
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-inaka-nude/70 text-inaka-terra sm:h-11 sm:w-11">
+              <Icon
+                :name="icon(oc.event_type)"
+                class="h-5 w-5"
+                aria-hidden="true"
+              />
+            </span>
+            <span class="min-w-0 text-sm font-semibold text-inaka-ink sm:text-base">
+              {{ EVENT_TYPE_LABELS[oc.event_type] ?? oc.title }}
+            </span>
+          </NuxtLink>
+        </li>
+      </ul>
     </div>
   </section>
 </template>

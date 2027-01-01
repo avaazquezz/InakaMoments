@@ -11,7 +11,7 @@
       <div class="relative mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
         <div
           v-if="pending"
-          class="py-16 text-center text-inaka-terra/50"
+          class="py-16 text-center text-inaka-ink/80"
         >
           Cargando…
         </div>
@@ -25,7 +25,7 @@
           <h1 class="mb-3 font-display text-2xl font-bold text-inaka-terra">
             Este enlace no es válido
           </h1>
-          <p class="text-inaka-terra/60">
+          <p class="text-inaka-ink/80">
             Puede que haya caducado o esté mal copiado. Escríbenos por Instagram si crees que es un error.
           </p>
         </div>
@@ -39,7 +39,7 @@
           <h1 class="mb-3 font-display text-2xl font-bold text-inaka-terra">
             ¡Gracias por tu opinión!
           </h1>
-          <p class="text-inaka-terra/60">
+          <p class="text-inaka-ink/80">
             Ya la tenemos apuntada. La revisaremos y la publicaremos en la web muy pronto.
           </p>
         </div>
@@ -49,13 +49,13 @@
           v-else
           class="rounded-2xl bg-white p-8 ring-1 ring-inaka-nude"
         >
-          <p class="mb-1 text-sm font-semibold uppercase tracking-widest text-inaka-gold">
+          <p class="mb-1 text-sm font-semibold uppercase tracking-widest text-inaka-gold-deep">
             Tu opinión nos importa
           </p>
           <h1 class="mb-2 font-display text-2xl font-bold text-inaka-terra">
             ¿Qué tal fue{{ info.eventTypeLabel ? ` tu ${info.eventTypeLabel.toLowerCase()}` : '' }}?
           </h1>
-          <p class="mb-6 text-sm text-inaka-terra/60">
+          <p class="mb-6 text-sm text-inaka-ink/80">
             Solo lleva un minuto. Tu opinión ayuda a que más gente confíe en nosotras.
           </p>
 
@@ -107,7 +107,7 @@
                 </div>
                 <span
                   class="text-sm font-semibold"
-                  :class="shownRating ? 'text-inaka-terra' : 'text-inaka-terra/50'"
+                  :class="shownRating ? 'text-inaka-terra' : 'text-inaka-ink/80'"
                   aria-live="polite"
                 >
                   {{ shownRating ? `${shownRating} de 5 · ${RATING_LABELS[shownRating - 1]}` : 'Toca una estrella' }}

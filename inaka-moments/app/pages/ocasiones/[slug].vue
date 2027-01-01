@@ -28,7 +28,7 @@
           >
             <div>
               <h3 class="text-xl font-bold">{{ pack.name }}</h3>
-              <p class="mt-1 text-sm text-inaka-cream/70">{{ pack.description }}</p>
+              <p class="mt-1 text-sm text-inaka-cream/80">{{ pack.description }}</p>
             </div>
             <span
               v-if="pack.price != null"
@@ -47,37 +47,14 @@
         <h2 class="mb-8 font-display text-2xl font-bold text-inaka-terra sm:text-3xl">
           Productos recomendados
         </h2>
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <NuxtLink
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-3">
+          <li
             v-for="p in productosOcasion"
             :key="p.id"
-            :to="`/catalogo/${p.slug}`"
-            class="group overflow-hidden rounded-2xl bg-inaka-cream ring-1 ring-inaka-nude transition-all hover:shadow-md focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >
-            <div class="relative aspect-[4/3] overflow-hidden bg-inaka-nude/40">
-              <NuxtImg
-                v-if="productImage(p)"
-                :src="productImage(p)!"
-                :alt="p.name"
-                loading="lazy"
-                sizes="sm:100vw md:50vw lg:350px"
-                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <ProductImagePlaceholder
-                v-else
-                :category="p.category"
-              />
-            </div>
-            <div class="p-6">
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-inaka-gold mb-2">
-                {{ CATEGORY_LABELS[p.category] ?? p.category }}
-              </p>
-              <h3 class="font-bold text-inaka-terra group-hover:text-inaka-gold transition-colors">{{ p.name }}</h3>
-              <p class="mt-1 text-sm text-inaka-terra/60 line-clamp-2">{{ p.description }}</p>
-              <p class="mt-3 text-sm font-bold text-inaka-terra">{{ productPriceLabel(p) }}</p>
-            </div>
-          </NuxtLink>
-        </div>
+            <ProductCard :product="p" />
+          </li>
+        </ul>
         <div class="mt-10 text-center">
           <NuxtLink
             to="/catalogo"
@@ -97,7 +74,7 @@
         <h2 class="mb-5 font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
           Cuéntanos tu idea
         </h2>
-        <p class="text-inaka-terra/70 text-lg mb-8 max-w-2xl mx-auto">
+        <p class="text-inaka-ink/80 text-lg mb-8 max-w-2xl mx-auto">
           Te asesoramos sin compromiso según tu espacio y presupuesto. Servicio en Abrera,
           Baix Llobregat y alrededores de Barcelona.
         </p>
@@ -128,9 +105,14 @@ const { data: productos } = useProducts()
 const { data: packs } = usePacks()
 const { data: faqs } = useFaqs()
 
-const productosOcasion = computed(() =>
-  productos.value.filter(p => productMatchesEventType(p, ocasion.value!.event_type)).slice(0, 6),
-)
+// Primero los "productos destacados" que la dueña marca en el panel para esta
+// ocasión (en su orden) y, hasta completar 6, el resto de los que encajan.
+const productosOcasion = computed(() => {
+  const ids = jsonArray(ocasion.value!.featured_product_ids)
+  const destacados = ids.map(id => productos.value.find(p => p.id === id)).filter((p): p is Product => !!p)
+  const resto = productos.value.filter(p => !ids.includes(p.id) && productMatchesEventType(p, ocasion.value!.event_type))
+  return [...destacados, ...resto].slice(0, 6)
+})
 
 const packsOcasion = computed(() =>
   packs.value.filter((pk) => {
@@ -146,11 +128,6 @@ const ctaLabel = computed(() => {
   const label = EVENT_TYPE_LABELS[ocasion.value!.event_type] ?? 'evento'
   return ocasion.value!.event_type === 'corporativo' ? 'Diseñar mi evento corporativo' : `Diseñar mi ${label.toLowerCase()}`
 })
-
-function productImage(p: Product): string | null {
-  const imgs = jsonArray(p.images)
-  return imgs.length ? storagePublicUrl('catalog-media', imgs[0]!) : null
-}
 
 useHead(() => ({
   title: ocasion.value?.seo_title ?? `${ocasion.value?.title} — Inaka Moments`,

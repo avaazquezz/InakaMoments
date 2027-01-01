@@ -4,7 +4,7 @@ export type Product = Tables<'products'>
 export type Pack = Tables<'packs'>
 export type Occasion = Tables<'occasions'>
 export type Faq = Tables<'faqs'>
-export type Testimonial = Tables<'testimonials'>
+export type Testimonial = Pick<Tables<'testimonials'>, 'id' | 'event_type' | 'rating' | 'sort_order'> & { author: string, quote: string }
 
 /** Tramo de precio de un producto: [{"label":"1 columna","price":20}, …] */
 export interface PriceTier {
@@ -78,4 +78,38 @@ export function storagePublicUrl(bucket: string, path: string): string {
   if (/^https?:\/\//.test(path)) return path
   const base = useRuntimeConfig().public.supabase.url
   return `${base}/storage/v1/object/public/${bucket}/${path}`
+}
+
+/**
+ * Imágenes del catálogo 2026 (public/media/catalogo/<slug>.webp), usadas
+ * mientras un producto o pack no tenga foto propia subida desde el panel.
+ */
+const CATALOG_FALLBACK_SLUGS = new Set([
+  'columna-organica', 'arco-organico', 'aro-360-parcial', 'aro-360-completo',
+  'arco-organico-cuadrado', 'composicion-arco-funda-guirnalda', 'wall-balloon',
+  'globos-helio', 'arco-funda-tematica', 'cilindros-decorativos', 'letreros-led',
+  'osito-babyshower', 'cajas-baby', 'decoracion-flores', 'numeros-led',
+  'fondos-telas', 'pack-regalos-invitados', 'candy-bar', 'pack-baby-dulce-espera',
+])
+
+/** Foto subida desde el panel → imagen del catálogo → null (placeholder). */
+export function catalogImageUrl(item: { slug: string, images: unknown }): string | null {
+  const own = jsonArray(item.images)[0]
+  if (own) return storagePublicUrl('catalog-media', own)
+  return CATALOG_FALLBACK_SLUGS.has(item.slug) ? `/media/catalogo/${item.slug}.webp` : null
+}
+
+/** ¿Se está mostrando una recreación del catálogo en vez de una foto propia? */
+export function isCatalogRender(item: { slug: string, images: unknown }): boolean {
+  return !jsonArray(item.images).length && CATALOG_FALLBACK_SLUGS.has(item.slug)
+}
+
+/** URL absoluta (para og:image y JSON-LD, que no admiten rutas relativas). */
+export function absoluteUrl(url: string): string {
+  return url.startsWith('/') ? `https://inakamoments.com${url}` : url
+}
+
+/** Las fotos de relleno del seed no son trabajos reales: no se enseñan. */
+export function isPlaceholderPhoto(path: string): boolean {
+  return path.startsWith('https://picsum.photos/')
 }

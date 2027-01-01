@@ -17,6 +17,13 @@ export function formatISODate(d: Date): string {
   return `${y}-${m}-${day}`
 }
 
+/** ¿Es un 'YYYY-MM-DD' que existe en el calendario? ('2027-02-30' no). */
+export function isValidISODate(s: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s)
+  if (!m) return false
+  return formatISODate(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) === s
+}
+
 /** Fecha de hoy en 'YYYY-MM-DD' (hora local). */
 export function todayISO(): string {
   return formatISODate(new Date())

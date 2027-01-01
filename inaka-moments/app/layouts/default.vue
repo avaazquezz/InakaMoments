@@ -1,9 +1,17 @@
 <template>
   <div class="flex min-h-screen flex-col bg-inaka-cream font-sans text-inaka-terra">
     <NuxtPwaManifest />
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-inaka-terra focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-inaka-cream"
+    >Saltar al contenido</a>
     <OfflineBanner />
     <TheHeader />
-    <div class="flex-1">
+    <div
+      id="contenido"
+      tabindex="-1"
+      class="flex-1 outline-none"
+    >
       <slot />
     </div>
     <TheFooter />
@@ -15,6 +23,13 @@
 import { buildLocalBusinessSchema } from '~~/shared/schema'
 
 useCanonical()
+
+// Umami Cloud. El id se lee en runtime: en nuxt.config quedaba fijado al
+// construir la imagen Docker, donde la variable no existe, y nunca cargaba.
+const umamiId = useRuntimeConfig().public.umamiWebsiteId
+if (umamiId) {
+  useHead({ script: [{ 'src': 'https://cloud.umami.is/script.js', 'defer': true, 'data-website-id': umamiId }] })
+}
 
 const { data: contacto } = useSiteSection('contacto', {
   email: 'nadine.tcae@gmail.com',

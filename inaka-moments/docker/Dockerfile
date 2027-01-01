@@ -22,6 +22,10 @@ RUN --mount=type=cache,target=/root/.npm \
 # ---- Builder ----
 FROM deps AS builder
 COPY . .
+# El módulo de Sentry se registra al compilar: el DSN (que es público) tiene que
+# llegar aquí como build arg. Solo en runtime no activaba nada.
+ARG NUXT_PUBLIC_SENTRY_DSN=""
+ENV NUXT_PUBLIC_SENTRY_DSN=$NUXT_PUBLIC_SENTRY_DSN
 RUN npm run build
 
 # ---- Runner (imagen final) ----

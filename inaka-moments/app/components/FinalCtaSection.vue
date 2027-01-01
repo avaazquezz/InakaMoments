@@ -1,5 +1,5 @@
 <template>
-  <section class="relative overflow-hidden bg-inaka-terra py-24 text-inaka-cream">
+  <section class="relative overflow-hidden bg-inaka-terra py-16 sm:py-24 text-inaka-cream">
     <div
       class="pointer-events-none absolute inset-0"
       aria-hidden="true"
@@ -33,20 +33,14 @@
       ref="content"
       class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8"
     >
-      <p
-        class="mb-4 text-sm font-semibold uppercase tracking-widest text-inaka-gold motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-safe:delay-0"
-        :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
-      >
-        Tú eliges, nosotros creamos
-      </p>
       <h2
         class="font-display text-3xl font-bold sm:text-4xl lg:text-5xl motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-safe:delay-100"
         :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
       >
-        ¿Preparada para diseñar tu evento?
+        ¿Diseñamos tu evento?
       </h2>
       <p
-        class="mx-auto mt-4 max-w-2xl text-lg text-inaka-cream/75 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-safe:delay-150"
+        class="mx-auto mt-4 max-w-2xl text-lg text-inaka-cream/90 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-safe:delay-150"
         :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
       >
         Combina lo que más te guste en el configurador y ve el precio al instante. Sin compromiso: te preparamos una propuesta a medida.

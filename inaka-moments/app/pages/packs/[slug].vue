@@ -1,9 +1,9 @@
 <template>
   <main v-if="pack">
-    <section class="py-16 bg-inaka-cream sm:py-24">
+    <section class="bg-inaka-cream py-8 sm:py-14">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <nav
-          class="mb-8 text-sm text-inaka-terra/50"
+          class="mb-8 text-sm text-inaka-ink/80"
           aria-label="Migas de pan"
         >
           <NuxtLink
@@ -11,11 +11,11 @@
             class="rounded outline-none transition-colors hover:text-inaka-terra focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >Packs</NuxtLink>
           <span class="mx-2">/</span>
-          <span class="text-inaka-terra/80">{{ pack.name }}</span>
+          <span class="text-inaka-ink/90">{{ pack.name }}</span>
         </nav>
 
-        <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-inaka-nude sm:p-12">
-          <div class="relative mb-8 aspect-[16/9] overflow-hidden rounded-2xl bg-inaka-nude/40">
+        <div class="rounded-3xl bg-white p-5 shadow-card sm:p-10">
+          <div class="relative mb-8 aspect-[10/9] overflow-hidden rounded-2xl bg-inaka-nude/40">
             <NuxtImg
               v-if="imagen"
               :src="imagen"
@@ -25,6 +25,12 @@
             />
             <ProductImagePlaceholder v-else />
           </div>
+          <p
+            v-if="isCatalogRender(pack)"
+            class="-mt-5 mb-8 text-xs text-inaka-ink/80"
+          >
+            Imagen orientativa. Adaptamos colores y temática a tu evento.
+          </p>
 
           <div class="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <h1 class="font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
@@ -38,19 +44,19 @@
             </span>
           </div>
 
-          <p class="mb-8 text-lg text-inaka-terra/70 leading-relaxed">
+          <p class="mb-8 text-lg text-inaka-ink/80 leading-relaxed">
             {{ pack.description }}
           </p>
 
           <div class="mb-8 rounded-2xl bg-inaka-cream p-6 ring-1 ring-inaka-nude">
-            <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-inaka-gold">
+            <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-inaka-gold-deep">
               El pack incluye
             </p>
             <ul class="flex flex-col gap-3">
               <li
                 v-for="item in packIncludes(pack)"
                 :key="item"
-                class="flex items-start gap-3 text-inaka-terra/75"
+                class="flex items-start gap-3 text-inaka-ink/80"
               >
                 <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-inaka-gold/20">
                   <Icon
@@ -79,13 +85,13 @@
             </NuxtLink>
           </div>
 
-          <p class="mt-6 text-xs text-inaka-terra/50">
-            Montaje incluido · Reserva con mínimo 1 mes de antelación · El pago se realiza al agendar
+          <p class="mt-6 text-xs text-inaka-ink/80">
+            Montaje incluido. Reserva con un mínimo de {{ settings.antelacion_dias }} días de antelación. El pago se realiza al agendar.
           </p>
 
           <NuxtLink
             to="/galeria"
-            class="mt-4 inline-flex items-center gap-1.5 rounded text-xs font-semibold text-inaka-gold outline-none transition-colors hover:text-inaka-terra focus-visible:ring-2 focus-visible:ring-inaka-gold"
+            class="mt-4 inline-flex items-center gap-1.5 rounded text-xs font-semibold text-inaka-gold-deep outline-none transition-colors hover:text-inaka-terra focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >
             <Icon
               name="lucide:images"
@@ -112,11 +118,10 @@ if (!pack.value) {
   throw createError({ statusCode: 404, statusMessage: 'Pack no encontrado', fatal: true })
 }
 
+const { settings } = useBusinessRules()
 const pageUrl = computed(() => `https://inakamoments.com/packs/${slug}`)
-const imagen = computed(() => {
-  const imgs = jsonArray(pack.value?.images)
-  return imgs.length ? storagePublicUrl('catalog-media', imgs[0]!) : null
-})
+const imagen = computed(() => pack.value ? catalogImageUrl(pack.value) : null)
+const ogImage = computed(() => imagen.value ? absoluteUrl(imagen.value) : DEFAULT_OG_IMAGE)
 
 useHead(() => ({
   title: `${pack.value?.name} — Packs Inaka Moments`,
@@ -124,15 +129,15 @@ useHead(() => ({
     { name: 'description', content: `${pack.value?.description ?? ''} ${pack.value?.price != null ? formatEUR(pack.value.price) : ''}. Decoración de eventos en Abrera y Barcelona.` },
     { property: 'og:title', content: `${pack.value?.name} — Inaka Moments` },
     { property: 'og:description', content: `${pack.value?.description ?? ''} ${pack.value?.price != null ? formatEUR(pack.value.price) : ''}. Decoración de eventos en Abrera y Barcelona.` },
-    { property: 'og:image', content: imagen.value ?? DEFAULT_OG_IMAGE },
-    { name: 'twitter:image', content: imagen.value ?? DEFAULT_OG_IMAGE },
+    { property: 'og:image', content: ogImage.value },
+    { name: 'twitter:image', content: ogImage.value },
   ],
 }))
 
 useJsonLd('pack', () => {
   if (!pack.value) return null
   return [
-    buildPackSchema(pack.value, { url: pageUrl.value, imageUrl: imagen.value }),
+    buildPackSchema(pack.value, { url: pageUrl.value, imageUrl: imagen.value && absoluteUrl(imagen.value) }),
     buildBreadcrumbSchema([
       { name: 'Packs', url: 'https://inakamoments.com/packs' },
       { name: pack.value.name, url: pageUrl.value },

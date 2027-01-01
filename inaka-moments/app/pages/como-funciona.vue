@@ -26,7 +26,7 @@
             <h2 class="mb-2 font-display text-lg font-bold text-inaka-terra">
               {{ paso.titulo }}
             </h2>
-            <p class="text-sm leading-relaxed text-inaka-terra/65">
+            <p class="text-sm leading-relaxed text-inaka-ink/80">
               {{ paso.descripcion }}
             </p>
           </div>
@@ -38,7 +38,7 @@
     <section class="py-16 bg-inaka-cream">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mb-10 text-center">
-          <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold mb-2">
+          <p class="text-sm font-semibold uppercase tracking-widest text-inaka-gold-deep mb-2">
             Sin letra pequeña
           </p>
           <h2 class="font-display text-3xl font-bold text-inaka-terra sm:text-4xl">
@@ -49,7 +49,7 @@
           <div
             v-for="regla in reglas"
             :key="regla.titulo"
-            class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-inaka-nude"
+            class="rounded-2xl bg-white p-6 shadow-card"
           >
             <Icon
               :name="regla.icono"
@@ -59,7 +59,7 @@
             <h3 class="mb-1.5 font-bold text-inaka-terra">
               {{ regla.titulo }}
             </h3>
-            <p class="text-sm leading-relaxed text-inaka-terra/65">
+            <p class="text-sm leading-relaxed text-inaka-ink/80">
               {{ regla.texto }}
             </p>
           </div>
@@ -67,7 +67,7 @@
         <p class="mt-8 text-center">
           <NuxtLink
             to="/faq"
-            class="inline-flex items-center gap-1 rounded text-sm font-semibold text-inaka-gold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-inaka-gold"
+            class="inline-flex items-center gap-1 rounded text-sm font-semibold text-inaka-gold-deep outline-none hover:underline focus-visible:ring-2 focus-visible:ring-inaka-gold"
           >
             Más dudas resueltas en las preguntas frecuentes
             <Icon
